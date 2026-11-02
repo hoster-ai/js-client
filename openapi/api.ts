@@ -51,39 +51,6 @@ export interface AcceptedNotificationMethodsDto {
 /**
  * 
  * @export
- * @interface ActionDto
- */
-export interface ActionDto {
-    /**
-     * Name of the icon to display for the action.
-     * @type {string}
-     * @memberof ActionDto
-     */
-    'icon': string;
-    /**
-     * Text label for the action.
-     * @type {string}
-     * @memberof ActionDto
-     */
-    'label'?: string;
-    /**
-     * 
-     * @type {OpenMethodEnum}
-     * @memberof ActionDto
-     */
-    'openMethod': OpenMethodEnum;
-    /**
-     * URL to navigate to when the action is triggered.
-     * @type {string}
-     * @memberof ActionDto
-     */
-    'url': string;
-}
-
-
-/**
- * 
- * @export
  * @interface ActivateMaintenanceRequestDto
  */
 export interface ActivateMaintenanceRequestDto {
@@ -201,10 +168,10 @@ export interface AddonCreateRequestDto {
     'name': string;
     /**
      * An array that holds a brief description of the addon in all supported languages. This allows for multi-language support, ensuring that users from different regions can view the addon’s description in their native language.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof AddonCreateRequestDto
      */
-    'description'?: Array<MultilangTextDto>;
+    'description'?: Array<object>;
     /**
      * A URL pointing to the icon image of the addon. This icon will be displayed in the user interface to visually represent the addon. It should be an accessible URL to an image file (e.g., PNG, JPG, etc.).
      * @type {string}
@@ -256,6 +223,19 @@ export interface AddonFeeDto {
      * @memberof AddonFeeDto
      */
     'fee': number;
+}
+/**
+ * 
+ * @export
+ * @interface AddonFieldDto
+ */
+export interface AddonFieldDto {
+    /**
+     * The concrete field DTO (discriminated by its `type` literal).
+     * @type {AnyFieldDto}
+     * @memberof AddonFieldDto
+     */
+    'field': AnyFieldDto;
 }
 /**
  * 
@@ -535,10 +515,10 @@ export interface AddonResponseDto {
     'name': string;
     /**
      * An array that holds a brief description of the addon in all supported languages. This allows for multi-language support, ensuring that users from different regions can view the addon’s description in their native language.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof AddonResponseDto
      */
-    'description'?: Array<MultilangTextDto>;
+    'description'?: Array<object>;
     /**
      * A URL pointing to the icon image of the addon. This icon will be displayed in the user interface to visually represent the addon. It should be an accessible URL to an image file (e.g., PNG, JPG, etc.).
      * @type {string}
@@ -636,10 +616,10 @@ export interface AddonUpdateRequestDto {
     'name': string;
     /**
      * An array that holds a brief description of the addon in all supported languages. This allows for multi-language support, ensuring that users from different regions can view the addon’s description in their native language.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof AddonUpdateRequestDto
      */
-    'description'?: Array<MultilangTextDto>;
+    'description'?: Array<object>;
     /**
      * A URL pointing to the icon image of the addon. This icon will be displayed in the user interface to visually represent the addon. It should be an accessible URL to an image file (e.g., PNG, JPG, etc.).
      * @type {string}
@@ -712,34 +692,34 @@ export interface AdminPanelDto {
 export interface AdminPanelMoreActionsDto {
     /**
      * Additional actions available on the client page.
-     * @type {Array<ActionDto>}
+     * @type {Array<PanelActionDto>}
      * @memberof AdminPanelMoreActionsDto
      */
-    'client'?: Array<ActionDto>;
+    'client'?: Array<PanelActionDto>;
     /**
      * Additional actions available on the item page.
-     * @type {Array<ActionDto>}
+     * @type {Array<PanelActionDto>}
      * @memberof AdminPanelMoreActionsDto
      */
-    'item'?: Array<ActionDto>;
+    'item'?: Array<PanelActionDto>;
     /**
      * Additional actions available on the invoice page.
-     * @type {Array<ActionDto>}
+     * @type {Array<PanelActionDto>}
      * @memberof AdminPanelMoreActionsDto
      */
-    'invoice'?: Array<ActionDto>;
+    'invoice'?: Array<PanelActionDto>;
     /**
      * Additional actions available on the user page.
-     * @type {Array<ActionDto>}
+     * @type {Array<PanelActionDto>}
      * @memberof AdminPanelMoreActionsDto
      */
-    'user'?: Array<ActionDto>;
+    'user'?: Array<PanelActionDto>;
     /**
      * Additional actions available on the order page.
-     * @type {Array<ActionDto>}
+     * @type {Array<PanelActionDto>}
      * @memberof AdminPanelMoreActionsDto
      */
-    'order'?: Array<ActionDto>;
+    'order'?: Array<PanelActionDto>;
 }
 /**
  * 
@@ -797,15 +777,48 @@ export interface AfnicAdditionalDataDto {
      */
     'birthCc': CountryEnum;
     /**
-     * This field represents the birth city of the contact.
+     * This field represents the birth city of the contact. Required when birthCc is FR.
      * @type {string}
      * @memberof AfnicAdditionalDataDto
      */
     'birthCity'?: string;
     /**
-     * This field represents the postal code of the contact\'s birthplace.
+     * This field represents the postal code of the contact\'s birthplace. Required when birthCc is FR.
      * @type {string}
      * @memberof AfnicAdditionalDataDto
+     */
+    'birthPc'?: string;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface AfnicAdditionalDataUpdateDto
+ */
+export interface AfnicAdditionalDataUpdateDto {
+    /**
+     * This field represents the date of birth of the contact in ISO format.
+     * @type {string}
+     * @memberof AfnicAdditionalDataUpdateDto
+     */
+    'birthDate'?: string;
+    /**
+     * 
+     * @type {CountryEnum}
+     * @memberof AfnicAdditionalDataUpdateDto
+     */
+    'birthCc'?: CountryEnum;
+    /**
+     * This field represents the birth city of the contact. Required when birthCc is FR. Send null to clear the stored value; rejected when birthCc is FR.
+     * @type {string}
+     * @memberof AfnicAdditionalDataUpdateDto
+     */
+    'birthCity'?: string;
+    /**
+     * This field represents the postal code of the contact\'s birthplace. Required when birthCc is FR. Send null to clear the stored value; rejected when birthCc is FR.
+     * @type {string}
+     * @memberof AfnicAdditionalDataUpdateDto
      */
     'birthPc'?: string;
 }
@@ -875,7 +888,7 @@ export interface AttachmentDto {
  */
 export interface AttributeFieldDto {
     /**
-     * 
+     * The concrete field DTO (discriminated by its `type` literal).
      * @type {AnyFieldDto}
      * @memberof AttributeFieldDto
      */
@@ -1015,10 +1028,10 @@ export interface BaseFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof BaseFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -1045,10 +1058,10 @@ export interface BaseFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof BaseFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -1065,21 +1078,90 @@ export interface BaseFieldDto {
 /**
  * 
  * @export
- * @interface BaseMenuDto
+ * @interface BaseInvoiceRequestDto
  */
-export interface BaseMenuDto {
+export interface BaseInvoiceRequestDto {
     /**
-     * Icon for the menu item.
+     * The core\'s identifier for the document being issued.
      * @type {string}
-     * @memberof BaseMenuDto
+     * @memberof BaseInvoiceRequestDto
      */
-    'icon': string;
+    'invoiceId'?: string;
     /**
-     * Label for the menu item.
-     * @type {string}
-     * @memberof BaseMenuDto
+     * Company data.
+     * @type {CompanyDataDto}
+     * @memberof BaseInvoiceRequestDto
      */
-    'label': string;
+    'company': CompanyDataDto;
+    /**
+     * Invoice contact data (without invoiceContactId).
+     * @type {InvoiceContactData}
+     * @memberof BaseInvoiceRequestDto
+     */
+    'invoiceContact': InvoiceContactData;
+    /**
+     * Currency of the invoice.
+     * @type {CurrencyEnum}
+     * @memberof BaseInvoiceRequestDto
+     */
+    'currency': CurrencyEnum;
+    /**
+     * Line items included in the invoice.
+     * @type {Array<InvoiceItemDataDto>}
+     * @memberof BaseInvoiceRequestDto
+     */
+    'items': Array<InvoiceItemDataDto>;
+    /**
+     * List of transactions associated with this invoice.
+     * @type {Array<TransactionData>}
+     * @memberof BaseInvoiceRequestDto
+     */
+    'transactions': Array<TransactionData>;
+    /**
+     * Document total before VAT: the sum of the items\' netAmount, within 0.01. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note.
+     * @type {number}
+     * @memberof BaseInvoiceRequestDto
+     */
+    'netTotal': number;
+    /**
+     * Document VAT: the sum of the items\' vatAmount, within 0.01. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note.
+     * @type {number}
+     * @memberof BaseInvoiceRequestDto
+     */
+    'vatTotal': number;
+    /**
+     * Gross invoice amount: netTotal + vatTotal, within 0.01. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note.
+     * @type {number}
+     * @memberof BaseInvoiceRequestDto
+     */
+    'totalAmount': number;
+    /**
+     * Discount amount, already reflected in the items\' netAmount. Decimal major units (not cents), up to two decimal places.
+     * @type {number}
+     * @memberof BaseInvoiceRequestDto
+     */
+    'discountAmount': number;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface BaseResponse
+ */
+export interface BaseResponse {
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof BaseResponse
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof BaseResponse
+     */
+    'message': string;
 }
 /**
  * Specifies the method of billing for the product. The type indicates how the product is charged, whether it is billed per hour, per month, as a subscription, or based on a snapshot or prorated basis. The default value is BillingMethodEnum.SUBSCRIPTION.
@@ -1122,10 +1204,10 @@ export interface BooleanFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof BooleanFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -1152,10 +1234,10 @@ export interface BooleanFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof BooleanFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -1378,10 +1460,10 @@ export interface ClientAddonResponseDto {
     'name': string;
     /**
      * An array that holds a brief description of the addon in all supported languages. This allows for multi-language support, ensuring that users from different regions can view the addon’s description in their native language.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof ClientAddonResponseDto
      */
-    'description'?: Array<MultilangTextDto>;
+    'description'?: Array<object>;
     /**
      * A URL pointing to the icon image of the addon. This icon will be displayed in the user interface to visually represent the addon. It should be an accessible URL to an image file (e.g., PNG, JPG, etc.).
      * @type {string}
@@ -1439,6 +1521,99 @@ export interface ClientAddonResponseDto {
  * @export
  */
 export type ClientCompany = CompanyReferenceResponseDto | string;
+
+/**
+ * 
+ * @export
+ * @interface ClientDataDto
+ */
+export interface ClientDataDto {
+    /**
+     * Email of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'email': string;
+    /**
+     * First name of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'firstName': string;
+    /**
+     * Last name of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'lastName': string;
+    /**
+     * Telephone number of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'telephone': string;
+    /**
+     * Mobile number of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'mobile'?: string;
+    /**
+     * Address line 1 of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'address1': string;
+    /**
+     * Address line 2 of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'address2'?: string;
+    /**
+     * Address line 3 of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'address3'?: string;
+    /**
+     * Postal code of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'postcode': string;
+    /**
+     * City of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'city': string;
+    /**
+     * Country code of the user.
+     * @type {CountryEnum}
+     * @memberof ClientDataDto
+     */
+    'country': CountryEnum;
+    /**
+     * State of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'state'?: string;
+    /**
+     * VAT number of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'vat'?: string;
+    /**
+     * Tax office of the user.
+     * @type {string}
+     * @memberof ClientDataDto
+     */
+    'taxOffice'?: string;
+}
+
 
 /**
  * 
@@ -1588,12 +1763,6 @@ export interface ClientInvoiceResponseDto {
  */
 export interface ClientOrderResponseDto {
     /**
-     * 
-     * @type {UserRef}
-     * @memberof ClientOrderResponseDto
-     */
-    'user': UserRef;
-    /**
      * Represents an auto-incremented order identifier that is unique within the associated company. If not provided, the numbering will continue automatically from the last value.
      * @type {number}
      * @memberof ClientOrderResponseDto
@@ -1613,40 +1782,10 @@ export interface ClientOrderResponseDto {
     'id'?: string;
     /**
      * 
-     * @type {InvoiceContactInfoResponseDto}
-     * @memberof ClientOrderResponseDto
-     */
-    'invoiceContact'?: InvoiceContactInfoResponseDto;
-    /**
-     * 
-     * @type {CouponRef}
-     * @memberof ClientOrderResponseDto
-     */
-    'coupon'?: CouponRef;
-    /**
-     * 
      * @type {OrderStatusEnum}
      * @memberof ClientOrderResponseDto
      */
     'status'?: OrderStatusEnum;
-    /**
-     * A list of invoice IDs associated with this order. If present, these invoices are linked to the order for billing purposes.
-     * @type {Array<InvoiceRef>}
-     * @memberof ClientOrderResponseDto
-     */
-    'invoices'?: Array<InvoiceRef>;
-    /**
-     * An array of payment details linked to this order, detailing the transactions used to settle the order\'s payment. Each entry includes the transaction ID and the corresponding payment amount.
-     * @type {Array<TransactionInfoDto>}
-     * @memberof ClientOrderResponseDto
-     */
-    'transactions'?: Array<TransactionInfoDto>;
-    /**
-     * An array of items included in the order. The order must contain at least one item.
-     * @type {Array<ItemRef>}
-     * @memberof ClientOrderResponseDto
-     */
-    'items': Array<ItemRef>;
     /**
      * 
      * @type {PricesDto}
@@ -1671,6 +1810,42 @@ export interface ClientOrderResponseDto {
      * @memberof ClientOrderResponseDto
      */
     'updatedAt'?: string;
+    /**
+     * The unique identifier of the user the order belongs to.
+     * @type {string}
+     * @memberof ClientOrderResponseDto
+     */
+    'user': string;
+    /**
+     * 
+     * @type {InvoiceContactInfoClientResponseDto}
+     * @memberof ClientOrderResponseDto
+     */
+    'invoiceContact'?: InvoiceContactInfoClientResponseDto;
+    /**
+     * The unique identifier of the discount coupon applied to the order, omitted when no coupon is used.
+     * @type {string}
+     * @memberof ClientOrderResponseDto
+     */
+    'coupon'?: string;
+    /**
+     * The unique identifiers of the invoices issued for the order.
+     * @type {Array<string>}
+     * @memberof ClientOrderResponseDto
+     */
+    'invoices'?: Array<string>;
+    /**
+     * The payments that settled the order, each with the transaction id and the amount paid.
+     * @type {Array<TransactionInfoClientDto>}
+     * @memberof ClientOrderResponseDto
+     */
+    'transactions'?: Array<TransactionInfoClientDto>;
+    /**
+     * The unique identifiers of the items included in the order.
+     * @type {Array<string>}
+     * @memberof ClientOrderResponseDto
+     */
+    'items': Array<string>;
 }
 
 
@@ -1707,10 +1882,10 @@ export interface ClientPanelDto {
 export interface ClientPanelMoreActionsDto {
     /**
      * Additional actions available on the item page in Client panel.
-     * @type {Array<ActionDto>}
+     * @type {Array<PanelActionDto>}
      * @memberof ClientPanelMoreActionsDto
      */
-    'item'?: Array<ActionDto>;
+    'item'?: Array<PanelActionDto>;
 }
 /**
  * 
@@ -1983,7 +2158,7 @@ export interface CompanyClientResponseDto {
  */
 export interface CompanyCreateRequestDto {
     /**
-     * The name of the company being created. All other company details are set afterwards.
+     * The name of the company being created.
      * @type {string}
      * @memberof CompanyCreateRequestDto
      */
@@ -1994,7 +2169,33 @@ export interface CompanyCreateRequestDto {
      * @memberof CompanyCreateRequestDto
      */
     'websiteUrl'?: string;
+    /**
+     * The URL pointing to the company’s terms and conditions for using its services.
+     * @type {string}
+     * @memberof CompanyCreateRequestDto
+     */
+    'termsAndConditionsUrl'?: string;
+    /**
+     * The URL pointing to the company’s privacy policy, describing how it handles user data.
+     * @type {string}
+     * @memberof CompanyCreateRequestDto
+     */
+    'privacyPolicyUrl'?: string;
+    /**
+     * The payment methods the company accepts from its clients. At least one is required and each method may appear only once.
+     * @type {Array<PaymentMethodsEnum>}
+     * @memberof CompanyCreateRequestDto
+     */
+    'paymentMethods': Array<PaymentMethodsEnum>;
+    /**
+     * 
+     * @type {CountryEnum}
+     * @memberof CompanyCreateRequestDto
+     */
+    'country': CountryEnum;
 }
+
+
 /**
  * 
  * @export
@@ -2131,6 +2332,129 @@ export interface CompanyCurrencyDto {
      * @memberof CompanyCurrencyDto
      */
     'symbol': string;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface CompanyDataDto
+ */
+export interface CompanyDataDto {
+    /**
+     * The unique identifier for the company.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'id': string;
+    /**
+     * The name of the company.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'name': string;
+    /**
+     * Email addresses associated with the company.
+     * @type {Array<string>}
+     * @memberof CompanyDataDto
+     */
+    'emails'?: Array<string>;
+    /**
+     * The email address used for invoicing.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'invoiceEmail'?: string;
+    /**
+     * The URL for the company\'s privacy policy.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'privacyPolicyUrl'?: string;
+    /**
+     * The default language for the company.
+     * @type {LanguageEnum}
+     * @memberof CompanyDataDto
+     */
+    'defaultLanguage': LanguageEnum;
+    /**
+     * Supported languages for the company.
+     * @type {Array<LanguageEnum>}
+     * @memberof CompanyDataDto
+     */
+    'languages': Array<LanguageEnum>;
+    /**
+     * The primary telephone number for the company.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'telephone'?: string;
+    /**
+     * The mobile phone number for the company.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'mobile'?: string;
+    /**
+     * The first line of the company\'s address.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'address1'?: string;
+    /**
+     * The second line of the company\'s address.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'address2'?: string;
+    /**
+     * The third line of the company\'s address.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'address3'?: string;
+    /**
+     * The postal code for the company\'s address.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'postcode'?: string;
+    /**
+     * The city for the company\'s address.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'city'?: string;
+    /**
+     * The country for the company\'s address.
+     * @type {CountryEnum}
+     * @memberof CompanyDataDto
+     */
+    'country'?: CountryEnum;
+    /**
+     * The state or province for the company\'s address.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'state'?: string;
+    /**
+     * The VAT number for the company.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'vat'?: string;
+    /**
+     * The tax office for the company.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'taxOffice'?: string;
+    /**
+     * The logo URL for the company.
+     * @type {string}
+     * @memberof CompanyDataDto
+     */
+    'logoUrl'?: string;
 }
 
 
@@ -2366,6 +2690,98 @@ export interface CompanyGettingStartedDto {
      */
     'firstProductCreated': boolean;
 }
+/**
+ * 
+ * @export
+ * @interface CompanyIntegrationInstallRequestDto
+ */
+export interface CompanyIntegrationInstallRequestDto {
+    /**
+     * The roles the company grants the integration. An empty array grants none.
+     * @type {Array<RolesEnum>}
+     * @memberof CompanyIntegrationInstallRequestDto
+     */
+    'acceptedRoles': Array<RolesEnum>;
+    /**
+     * The values of the integration\'s setup attributes, keyed by attribute id. Every required attribute needs a value. Secret values (password attributes) are sent to the integration and never stored.
+     * @type {{ [key: string]: any; }}
+     * @memberof CompanyIntegrationInstallRequestDto
+     */
+    'setup'?: { [key: string]: any; };
+}
+/**
+ * 
+ * @export
+ * @interface CompanyIntegrationSettingsRequestDto
+ */
+export interface CompanyIntegrationSettingsRequestDto {
+    /**
+     * The changed setup values, keyed by attribute id. A missing attribute keeps its value, `null` clears an optional one, and a secret is sent only when it is replaced. The settings in force stay active until the integration accepts the change.
+     * @type {{ [key: string]: any; }}
+     * @memberof CompanyIntegrationSettingsRequestDto
+     */
+    'setup': { [key: string]: any; };
+}
+/**
+ * 
+ * @export
+ * @interface CompanyIntegrationSettingsResponseDto
+ */
+export interface CompanyIntegrationSettingsResponseDto {
+    /**
+     * 
+     * @type {IntegrationInstallStatusEnum}
+     * @memberof CompanyIntegrationSettingsResponseDto
+     */
+    'status': IntegrationInstallStatusEnum;
+    /**
+     * Why the last install, settings change or uninstall failed.
+     * @type {string}
+     * @memberof CompanyIntegrationSettingsResponseDto
+     */
+    'error'?: string;
+    /**
+     * The non-secret setup values in force, keyed by setup attribute id.
+     * @type {{ [key: string]: any; }}
+     * @memberof CompanyIntegrationSettingsResponseDto
+     */
+    'setup': { [key: string]: any; };
+    /**
+     * The ids of the secret setup attributes that have a value. Their values are never stored.
+     * @type {Array<string>}
+     * @memberof CompanyIntegrationSettingsResponseDto
+     */
+    'setSecrets': Array<string>;
+    /**
+     * When the integration accepted the install.
+     * @type {string}
+     * @memberof CompanyIntegrationSettingsResponseDto
+     */
+    'installedAt'?: string;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface CompanyIntegrationStatusResponseDto
+ */
+export interface CompanyIntegrationStatusResponseDto {
+    /**
+     * 
+     * @type {IntegrationInstallStatusEnum}
+     * @memberof CompanyIntegrationStatusResponseDto
+     */
+    'status': IntegrationInstallStatusEnum;
+    /**
+     * Why the last install, settings change or uninstall failed.
+     * @type {string}
+     * @memberof CompanyIntegrationStatusResponseDto
+     */
+    'error'?: string;
+}
+
+
 /**
  * 
  * @export
@@ -3269,10 +3685,10 @@ export interface CountriesFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof CountriesFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -3299,10 +3715,10 @@ export interface CountriesFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof CountriesFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -3336,7 +3752,7 @@ export interface CountryDto {
      */
     'name': string;
     /**
-     * 
+     * Country code.
      * @type {CountryEnum}
      * @memberof CountryDto
      */
@@ -3351,7 +3767,7 @@ export interface CountryDto {
 
 
 /**
- * 
+ * The country where the contact is located.
  * @export
  * @enum {string}
  */
@@ -3612,6 +4028,21 @@ export type CountryEnum = typeof CountryEnum[keyof typeof CountryEnum];
 
 
 /**
+ * Determines which eligible items receive the discount: all eligible items, only the cheapest, or only the most expensive.
+ * @export
+ * @enum {string}
+ */
+
+export const CouponDiscountTargetEnum = {
+    ALL: 'ALL',
+    CHEAPEST: 'CHEAPEST',
+    MOST_EXPENSIVE: 'MOST_EXPENSIVE'
+} as const;
+
+export type CouponDiscountTargetEnum = typeof CouponDiscountTargetEnum[keyof typeof CouponDiscountTargetEnum];
+
+
+/**
  * @type CouponRef
  * Either a populated CouponResponseDto or its id string.
  * @export
@@ -3667,11 +4098,11 @@ export interface CouponRequestDto {
      */
     'excludeFromDiscountedProducts'?: boolean;
     /**
-     * Determines which eligible items receive the discount: all eligible items, only the cheapest, or only the most expensive.
-     * @type {string}
+     * 
+     * @type {CouponDiscountTargetEnum}
      * @memberof CouponRequestDto
      */
-    'discountTarget'?: CouponRequestDtoDiscountTargetEnum;
+    'discountTarget'?: CouponDiscountTargetEnum;
     /**
      * The date and time from which the coupon becomes valid and can be applied.
      * @type {string}
@@ -3698,13 +4129,6 @@ export interface CouponRequestDto {
     'rules': Array<RuleRequestDto>;
 }
 
-export const CouponRequestDtoDiscountTargetEnum = {
-    ALL: 'ALL',
-    CHEAPEST: 'CHEAPEST',
-    MOST_EXPENSIVE: 'MOST_EXPENSIVE'
-} as const;
-
-export type CouponRequestDtoDiscountTargetEnum = typeof CouponRequestDtoDiscountTargetEnum[keyof typeof CouponRequestDtoDiscountTargetEnum];
 
 /**
  * 
@@ -3755,11 +4179,11 @@ export interface CouponResponseDto {
      */
     'excludeFromDiscountedProducts'?: boolean;
     /**
-     * Determines which eligible items receive the discount: all eligible items, only the cheapest, or only the most expensive.
-     * @type {string}
+     * 
+     * @type {CouponDiscountTargetEnum}
      * @memberof CouponResponseDto
      */
-    'discountTarget'?: CouponResponseDtoDiscountTargetEnum;
+    'discountTarget'?: CouponDiscountTargetEnum;
     /**
      * The date and time from which the coupon becomes valid and can be applied.
      * @type {string}
@@ -3810,13 +4234,6 @@ export interface CouponResponseDto {
     'updatedAt'?: string;
 }
 
-export const CouponResponseDtoDiscountTargetEnum = {
-    ALL: 'ALL',
-    CHEAPEST: 'CHEAPEST',
-    MOST_EXPENSIVE: 'MOST_EXPENSIVE'
-} as const;
-
-export type CouponResponseDtoDiscountTargetEnum = typeof CouponResponseDtoDiscountTargetEnum[keyof typeof CouponResponseDtoDiscountTargetEnum];
 
 /**
  * 
@@ -4297,6 +4714,144 @@ export type CreatedBy = UserResponseDto | string;
 /**
  * 
  * @export
+ * @interface CreditNoteRequestDto
+ */
+export interface CreditNoteRequestDto {
+    /**
+     * hoster.ai\'s identifier of the invoice being credited.
+     * @type {string}
+     * @memberof CreditNoteRequestDto
+     */
+    'parentInvoiceId': string;
+    /**
+     * The integration\'s identifier of the invoice being credited: the invoiceId it returned when it issued that invoice.
+     * @type {string}
+     * @memberof CreditNoteRequestDto
+     */
+    'parentExternalInvoiceId': string;
+    /**
+     * The number of the invoice being credited: the invoiceNumber the integration returned when it issued that invoice.
+     * @type {string}
+     * @memberof CreditNoteRequestDto
+     */
+    'parentInvoiceNumber': string;
+    /**
+     * The core\'s identifier for the document being issued.
+     * @type {string}
+     * @memberof CreditNoteRequestDto
+     */
+    'invoiceId'?: string;
+    /**
+     * Company data.
+     * @type {CompanyDataDto}
+     * @memberof CreditNoteRequestDto
+     */
+    'company': CompanyDataDto;
+    /**
+     * Invoice contact data (without invoiceContactId).
+     * @type {InvoiceContactData}
+     * @memberof CreditNoteRequestDto
+     */
+    'invoiceContact': InvoiceContactData;
+    /**
+     * Currency of the invoice.
+     * @type {CurrencyEnum}
+     * @memberof CreditNoteRequestDto
+     */
+    'currency': CurrencyEnum;
+    /**
+     * Line items included in the invoice.
+     * @type {Array<InvoiceItemDataDto>}
+     * @memberof CreditNoteRequestDto
+     */
+    'items': Array<InvoiceItemDataDto>;
+    /**
+     * List of transactions associated with this invoice.
+     * @type {Array<TransactionData>}
+     * @memberof CreditNoteRequestDto
+     */
+    'transactions': Array<TransactionData>;
+    /**
+     * Document total before VAT: the sum of the items\' netAmount, within 0.01. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note.
+     * @type {number}
+     * @memberof CreditNoteRequestDto
+     */
+    'netTotal': number;
+    /**
+     * Document VAT: the sum of the items\' vatAmount, within 0.01. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note.
+     * @type {number}
+     * @memberof CreditNoteRequestDto
+     */
+    'vatTotal': number;
+    /**
+     * Gross invoice amount: netTotal + vatTotal, within 0.01. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note.
+     * @type {number}
+     * @memberof CreditNoteRequestDto
+     */
+    'totalAmount': number;
+    /**
+     * Discount amount, already reflected in the items\' netAmount. Decimal major units (not cents), up to two decimal places.
+     * @type {number}
+     * @memberof CreditNoteRequestDto
+     */
+    'discountAmount': number;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface CreditNoteResponseDto
+ */
+export interface CreditNoteResponseDto {
+    /**
+     * The status of the response, indicating the outcome of the issuance.
+     * @type {ResponseStatusEnum}
+     * @memberof CreditNoteResponseDto
+     */
+    'status': ResponseStatusEnum;
+    /**
+     * The outbox action identifier, echoed verbatim from the X-Idempotency-Key header sent by the core, used for correlation and anti-replay.
+     * @type {string}
+     * @memberof CreditNoteResponseDto
+     */
+    'outboxId': string;
+    /**
+     * URL to access the generated invoice document. Optional; when present on success it must be an https URL. Ignored on failure or pending.
+     * @type {string}
+     * @memberof CreditNoteResponseDto
+     */
+    'invoiceUrl'?: string;
+    /**
+     * Invoice number assigned by the integration. Required when status is success; absent on failure or pending.
+     * @type {string}
+     * @memberof CreditNoteResponseDto
+     */
+    'invoiceNumber'?: string;
+    /**
+     * Unique identifier for the invoice in the integration system. Required when status is success; absent on failure or pending.
+     * @type {string}
+     * @memberof CreditNoteResponseDto
+     */
+    'invoiceId'?: string;
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof CreditNoteResponseDto
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof CreditNoteResponseDto
+     */
+    'message': string;
+}
+
+
+/**
+ * 
+ * @export
  * @interface CurrencyCreateRequestDto
  */
 export interface CurrencyCreateRequestDto {
@@ -4328,7 +4883,7 @@ export interface CurrencyCreateRequestDto {
 
 
 /**
- * 
+ * The ISO 4217 three letter code of the currency.
  * @export
  * @enum {string}
  */
@@ -4501,7 +5056,7 @@ export interface CurrencyFieldDto {
      */
     'type': CurrencyFieldDtoTypeEnum;
     /**
-     * 
+     * ISO 4217 currency code.
      * @type {CurrencyEnum}
      * @memberof CurrencyFieldDto
      */
@@ -4514,10 +5069,10 @@ export interface CurrencyFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof CurrencyFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -4544,10 +5099,10 @@ export interface CurrencyFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof CurrencyFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -4735,10 +5290,10 @@ export interface DateFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof DateFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -4765,10 +5320,10 @@ export interface DateFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof DateFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -4801,6 +5356,21 @@ export interface DeAdditionalDataDto {
      * @memberof DeAdditionalDataDto
      */
     'contactType': DeContactTypeEnum;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface DeAdditionalDataUpdateDto
+ */
+export interface DeAdditionalDataUpdateDto {
+    /**
+     * 
+     * @type {DeContactTypeEnum}
+     * @memberof DeAdditionalDataUpdateDto
+     */
+    'contactType'?: DeContactTypeEnum;
 }
 
 
@@ -5077,16 +5647,16 @@ export type DomainCategoryRef = DomainCategoryResponseDto | string;
 export interface DomainCategoryRequestDto {
     /**
      * A multilingual array containing the title of the item. Each entry consists of a \'text\' field for the title and a \'language\' field for the language code.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof DomainCategoryRequestDto
      */
-    'title': Array<MultilangTextDto>;
+    'title': Array<object>;
     /**
      * A multilingual array containing brief descriptions of the domain category. Each entry includes a \'text\' field for the description and a \'language\' field for the language code.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof DomainCategoryRequestDto
      */
-    'description': Array<MultilangTextDto>;
+    'description': Array<object>;
     /**
      * The URL of the icon representing the domain category. It should point to a valid image resource.
      * @type {string}
@@ -5102,16 +5672,16 @@ export interface DomainCategoryRequestDto {
 export interface DomainCategoryResponseDto {
     /**
      * A multilingual array containing the title of the item. Each entry consists of a \'text\' field for the title and a \'language\' field for the language code.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof DomainCategoryResponseDto
      */
-    'title': Array<MultilangTextDto>;
+    'title': Array<object>;
     /**
      * A multilingual array containing brief descriptions of the domain category. Each entry includes a \'text\' field for the description and a \'language\' field for the language code.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof DomainCategoryResponseDto
      */
-    'description': Array<MultilangTextDto>;
+    'description': Array<object>;
     /**
      * The URL of the icon representing the domain category. It should point to a valid image resource.
      * @type {string}
@@ -5731,10 +6301,10 @@ export interface EmailFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof EmailFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -5761,10 +6331,10 @@ export interface EmailFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof EmailFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -5793,20 +6363,76 @@ export type EmailFieldDtoTypeEnum = typeof EmailFieldDtoTypeEnum[keyof typeof Em
 export interface EmailPayloadDto {
     /**
      * The subject of the email
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof EmailPayloadDto
      */
-    'subject'?: Array<MultilangTextDto>;
+    'subject'?: Array<object>;
     /**
      * 
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof EmailPayloadDto
      */
-    'body': Array<MultilangTextDto>;
+    'body': Array<object>;
     /**
      * An array of attachments
      * @type {Array<AttachmentDto>}
      * @memberof EmailPayloadDto
+     */
+    'attachments'?: Array<AttachmentDto>;
+}
+/**
+ * 
+ * @export
+ * @interface EmailReceiverDto
+ */
+export interface EmailReceiverDto {
+    /**
+     * The main email address.
+     * @type {string}
+     * @memberof EmailReceiverDto
+     */
+    'to': string;
+    /**
+     * List of email addresses for carbon copy.
+     * @type {Array<string>}
+     * @memberof EmailReceiverDto
+     */
+    'cc'?: Array<string>;
+    /**
+     * List of email addresses for blind carbon copy.
+     * @type {Array<string>}
+     * @memberof EmailReceiverDto
+     */
+    'bcc'?: Array<string>;
+}
+/**
+ * 
+ * @export
+ * @interface EmailSenderDto
+ */
+export interface EmailSenderDto {
+    /**
+     * The full name of the sender.
+     * @type {string}
+     * @memberof EmailSenderDto
+     */
+    'fullName': string;
+    /**
+     * The email subject.
+     * @type {string}
+     * @memberof EmailSenderDto
+     */
+    'subject': string;
+    /**
+     * The message content.
+     * @type {string}
+     * @memberof EmailSenderDto
+     */
+    'message': string;
+    /**
+     * File attachments.
+     * @type {Array<AttachmentDto>}
+     * @memberof EmailSenderDto
      */
     'attachments'?: Array<AttachmentDto>;
 }
@@ -5857,6 +6483,32 @@ export interface ErrorResponse {
 /**
  * 
  * @export
+ * @interface ErrorResponseDto
+ */
+export interface ErrorResponseDto {
+    /**
+     * A unique and specific error code for programmatic error handling.
+     * @type {number}
+     * @memberof ErrorResponseDto
+     */
+    'code': number;
+    /**
+     * 
+     * @type {Errors}
+     * @memberof ErrorResponseDto
+     */
+    'errors'?: Errors;
+}
+/**
+ * @type Errors
+ * A developer-friendly error message or an array of messages.
+ * @export
+ */
+export type Errors = any | string;
+
+/**
+ * 
+ * @export
  * @interface EsAdditionalDataDto
  */
 export interface EsAdditionalDataDto {
@@ -5878,6 +6530,33 @@ export interface EsAdditionalDataDto {
      * @memberof EsAdditionalDataDto
      */
     'contactType': EsContactTypeEnum;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface EsAdditionalDataUpdateDto
+ */
+export interface EsAdditionalDataUpdateDto {
+    /**
+     * 
+     * @type {EsIdentificationTypeEnum}
+     * @memberof EsAdditionalDataUpdateDto
+     */
+    'identificationType'?: EsIdentificationTypeEnum;
+    /**
+     * The personal or corporate ID number of the contact. If the IdentificationType is 1 (DNI-NFI) or 3 (NIE), then this field will be validated to ensure the format is correct.
+     * @type {string}
+     * @memberof EsAdditionalDataUpdateDto
+     */
+    'identificationNumber'?: string;
+    /**
+     * 
+     * @type {EsContactTypeEnum}
+     * @memberof EsAdditionalDataUpdateDto
+     */
+    'contactType'?: EsContactTypeEnum;
 }
 
 
@@ -6061,7 +6740,7 @@ export type EuropeLanguageEnum = typeof EuropeLanguageEnum[keyof typeof EuropeLa
 
 
 /**
- * 
+ * The event associated with the template.
  * @export
  * @enum {string}
  */
@@ -6276,7 +6955,7 @@ export interface FieldOptionDto {
     'disabled'?: boolean;
 }
 /**
- * 
+ * Defines the type of input element that the addon will display on the frontend. This determines how the addon will be presented to the user, such as a text box, checkbox, radio button, etc.
  * @export
  * @enum {string}
  */
@@ -7091,6 +7770,31 @@ export interface GetCompanyCoupons200Response {
 /**
  * 
  * @export
+ * @interface GetCompanyIntegrationSettings200Response
+ */
+export interface GetCompanyIntegrationSettings200Response {
+    /**
+     * The HTTP status code indicating the result of the operation.
+     * @type {any}
+     * @memberof GetCompanyIntegrationSettings200Response
+     */
+    'code': any;
+    /**
+     * A human-readable message providing more details about the response.
+     * @type {any}
+     * @memberof GetCompanyIntegrationSettings200Response
+     */
+    'message': any;
+    /**
+     * 
+     * @type {CompanyIntegrationSettingsResponseDto}
+     * @memberof GetCompanyIntegrationSettings200Response
+     */
+    'data': CompanyIntegrationSettingsResponseDto;
+}
+/**
+ * 
+ * @export
  * @interface GetCompanyPaginatedProducts200Response
  */
 export interface GetCompanyPaginatedProducts200Response {
@@ -7309,6 +8013,56 @@ export interface GetGroupRoles200Response {
      * @memberof GetGroupRoles200Response
      */
     'data': Array<GroupRoleResponseDto>;
+}
+/**
+ * 
+ * @export
+ * @interface GetIntegrationImplementationPrompt200Response
+ */
+export interface GetIntegrationImplementationPrompt200Response {
+    /**
+     * The HTTP status code indicating the result of the operation.
+     * @type {any}
+     * @memberof GetIntegrationImplementationPrompt200Response
+     */
+    'code': any;
+    /**
+     * A human-readable message providing more details about the response.
+     * @type {any}
+     * @memberof GetIntegrationImplementationPrompt200Response
+     */
+    'message': any;
+    /**
+     * 
+     * @type {ImplementationPromptResponseDto}
+     * @memberof GetIntegrationImplementationPrompt200Response
+     */
+    'data': ImplementationPromptResponseDto;
+}
+/**
+ * 
+ * @export
+ * @interface GetIntegrationPublicInfo200Response
+ */
+export interface GetIntegrationPublicInfo200Response {
+    /**
+     * The HTTP status code indicating the result of the operation.
+     * @type {any}
+     * @memberof GetIntegrationPublicInfo200Response
+     */
+    'code': any;
+    /**
+     * A human-readable message providing more details about the response.
+     * @type {any}
+     * @memberof GetIntegrationPublicInfo200Response
+     */
+    'message': any;
+    /**
+     * 
+     * @type {IntegrationPublicDto}
+     * @memberof GetIntegrationPublicInfo200Response
+     */
+    'data': IntegrationPublicDto;
 }
 /**
  * 
@@ -8061,91 +8815,79 @@ export interface GroupRoleResponseDto {
     'updatedAt'?: string;
 }
 /**
- * 
+ * The format of the prompt.
  * @export
- * @interface InfoDto
+ * @enum {string}
  */
-export interface InfoDto {
-    /**
-     * Integration display title.
-     * @type {string}
-     * @memberof InfoDto
-     */
-    'title': string;
-    /**
-     * Public HTTPS URL for the integration logo.
-     * @type {string}
-     * @memberof InfoDto
-     */
-    'logo'?: string;
-    /**
-     * Short description of the integration.
-     * @type {string}
-     * @memberof InfoDto
-     */
-    'description'?: string;
-    /**
-     * Locales supported by the integration.
-     * @type {Array<LanguageEnum>}
-     * @memberof InfoDto
-     */
-    'supportedLanguages': Array<LanguageEnum>;
-    /**
-     * Platform events the integration can subscribe to.
-     * @type {Array<EventsEnum>}
-     * @memberof InfoDto
-     */
-    'listenEvents'?: Array<EventsEnum>;
-    /**
-     * Roles required for this integration to operate.
-     * @type {Array<RolesEnum>}
-     * @memberof InfoDto
-     */
-    'requiredRoles'?: Array<RolesEnum>;
-    /**
-     * 
-     * @type {AdminPanelDto}
-     * @memberof InfoDto
-     */
-    'adminPanel'?: AdminPanelDto;
-    /**
-     * 
-     * @type {ClientPanelDto}
-     * @memberof InfoDto
-     */
-    'clientPanel'?: ClientPanelDto;
-    /**
-     * URL to onboard/configure the integration.
-     * @type {string}
-     * @memberof InfoDto
-     */
-    'onboardingUrl'?: string;
-    /**
-     * Configurable attributes that are used in the setup process. Each item is a concrete field DTO discriminated by its `type` literal.
-     * @type {Array<AnyFieldDto>}
-     * @memberof InfoDto
-     */
-    'setupAttributes'?: Array<AnyFieldDto>;
-}
+
+export const ImplementationPromptFormatEnum = {
+    markdown: 'markdown'
+} as const;
+
+export type ImplementationPromptFormatEnum = typeof ImplementationPromptFormatEnum[keyof typeof ImplementationPromptFormatEnum];
+
+
 /**
  * 
  * @export
- * @interface InstallCompanyIntegrationRequest
+ * @interface ImplementationPromptResponseDto
  */
-export interface InstallCompanyIntegrationRequest {
+export interface ImplementationPromptResponseDto {
+    /**
+     * The implementation brief in markdown. Hand it to an AI coding assistant to implement the integration server.
+     * @type {string}
+     * @memberof ImplementationPromptResponseDto
+     */
+    'prompt': string;
     /**
      * 
-     * @type {Array<RolesEnum>}
-     * @memberof InstallCompanyIntegrationRequest
+     * @type {ImplementationPromptFormatEnum}
+     * @memberof ImplementationPromptResponseDto
      */
-    'acceptedRoles'?: Array<RolesEnum>;
+    'format': ImplementationPromptFormatEnum;
+    /**
+     * When the prompt was generated.
+     * @type {string}
+     * @memberof ImplementationPromptResponseDto
+     */
+    'generatedAt': string;
+    /**
+     * The integration the prompt was generated for.
+     * @type {string}
+     * @memberof ImplementationPromptResponseDto
+     */
+    'integrationId': string;
+    /**
+     * 
+     * @type {IntegrationEnum}
+     * @memberof ImplementationPromptResponseDto
+     */
+    'type': IntegrationEnum;
 }
+
+
 /**
  * @type Integration
  * The integration id of the template
  * @export
  */
 export type Integration = IntegrationResponseDto | string;
+
+/**
+ * How the seller\'s account at the provider comes to exist. `none`: the integration server uses its own provider account and the setup attributes carry settings only. `existing` (the default): the seller connects an account they already have; the setup attributes carry its credentials, and at least one is required. `auto_created`: the integration server creates the seller\'s account at the provider during install and closes it on uninstall. `seller_choice`: the seller picks through a required SELECT setup attribute with id `accountChoice` and the option keys `existing` and `create`.
+ * @export
+ * @enum {string}
+ */
+
+export const IntegrationAccountModeEnum = {
+    none: 'none',
+    existing: 'existing',
+    auto_created: 'auto_created',
+    seller_choice: 'seller_choice'
+} as const;
+
+export type IntegrationAccountModeEnum = typeof IntegrationAccountModeEnum[keyof typeof IntegrationAccountModeEnum];
+
 
 /**
  * The type of the service integration.
@@ -8168,10 +8910,86 @@ export type IntegrationEnum = typeof IntegrationEnum[keyof typeof IntegrationEnu
 
 /**
  * @type IntegrationInfo
- * All information available about the integration. This information is obtained by calling the /info endpoint of each integration.
+ * The new integration info. Its shape must match the integration type: NotificationInfoDto for notification, ProductInfoDto for product and domain, InvoiceInfoDto for invoice.
  * @export
  */
-export type IntegrationInfo = NotificationInfoDto | ProductInfoDto | object;
+export type IntegrationInfo = InvoiceInfoDto | NotificationInfoDto | ProductInfoDto;
+
+/**
+ * @type IntegrationInfo1
+ * All information available about the integration, submitted from the form. Its shape depends on the integration type.
+ * @export
+ */
+export type IntegrationInfo1 = InvoiceInfoDto | NotificationInfoDto | ProductInfoDto;
+
+/**
+ * Where the installation stands. Only `installed` and `updating` integrations receive events, actions and sends.
+ * @export
+ * @enum {string}
+ */
+
+export const IntegrationInstallStatusEnum = {
+    pending: 'pending',
+    installed: 'installed',
+    failed: 'failed',
+    updating: 'updating',
+    uninstalling: 'uninstalling',
+    uninstalled: 'uninstalled'
+} as const;
+
+export type IntegrationInstallStatusEnum = typeof IntegrationInstallStatusEnum[keyof typeof IntegrationInstallStatusEnum];
+
+
+/**
+ * 
+ * @export
+ * @interface IntegrationPublicDto
+ */
+export interface IntegrationPublicDto {
+    /**
+     * The title of the integration in many possible languages.
+     * @type {string}
+     * @memberof IntegrationPublicDto
+     */
+    'title': string;
+    /**
+     * 
+     * @type {IntegrationEnum}
+     * @memberof IntegrationPublicDto
+     */
+    'type': IntegrationEnum;
+    /**
+     * Indicates if the integration is validated.
+     * @type {boolean}
+     * @memberof IntegrationPublicDto
+     */
+    'validated': boolean;
+    /**
+     * The start date of maintenance.
+     * @type {string}
+     * @memberof IntegrationPublicDto
+     */
+    'maintenanceStartDate'?: string;
+    /**
+     * The end date of maintenance.
+     * @type {string}
+     * @memberof IntegrationPublicDto
+     */
+    'maintenanceEndDate'?: string;
+    /**
+     * Indicates if the integration is active.
+     * @type {boolean}
+     * @memberof IntegrationPublicDto
+     */
+    'active': boolean;
+    /**
+     * 
+     * @type {PublicIntegrationInfoDto}
+     * @memberof IntegrationPublicDto
+     */
+    'info': PublicIntegrationInfoDto;
+}
+
 
 /**
  * @type IntegrationRef
@@ -8205,7 +9023,7 @@ export interface IntegrationRequestDto {
      */
     'isPublic'?: boolean;
     /**
-     * Service integration\'s url.
+     * Service integration\'s url. Must be a public https url: a domain name (no IP address), no port other than 443, no localhost or internal host.
      * @type {string}
      * @memberof IntegrationRequestDto
      */
@@ -8230,10 +9048,10 @@ export interface IntegrationRequestDto {
     'allowedIps'?: Array<string>;
     /**
      * 
-     * @type {IntegrationInfo}
+     * @type {IntegrationInfo1}
      * @memberof IntegrationRequestDto
      */
-    'info': IntegrationInfo;
+    'info': IntegrationInfo1;
 }
 
 
@@ -8262,7 +9080,7 @@ export interface IntegrationResponseDto {
      */
     'isPublic'?: boolean;
     /**
-     * Service integration\'s url.
+     * Service integration\'s url. Must be a public https url: a domain name (no IP address), no port other than 443, no localhost or internal host.
      * @type {string}
      * @memberof IntegrationResponseDto
      */
@@ -8287,10 +9105,10 @@ export interface IntegrationResponseDto {
     'allowedIps'?: Array<string>;
     /**
      * 
-     * @type {IntegrationInfo}
+     * @type {IntegrationInfo1}
      * @memberof IntegrationResponseDto
      */
-    'info': IntegrationInfo;
+    'info': IntegrationInfo1;
     /**
      * The unique identifier of the integration.
      * @type {string}
@@ -8355,7 +9173,7 @@ export interface IntegrationUpdateRequestDto {
      */
     'description'?: string;
     /**
-     * Integration URL
+     * Integration URL. Must be a public https url: a domain name (no IP address), no port other than 443, no localhost or internal host.
      * @type {string}
      * @memberof IntegrationUpdateRequestDto
      */
@@ -8406,7 +9224,21 @@ export interface IntegrationsInfoResponseDto {
      * @memberof IntegrationsInfoResponseDto
      */
     'integration': IntegrationRef;
+    /**
+     * 
+     * @type {IntegrationInstallStatusEnum}
+     * @memberof IntegrationsInfoResponseDto
+     */
+    'status': IntegrationInstallStatusEnum;
+    /**
+     * When the integration accepted the install.
+     * @type {string}
+     * @memberof IntegrationsInfoResponseDto
+     */
+    'installedAt'?: string;
 }
+
+
 /**
  * 
  * @export
@@ -8438,6 +9270,28 @@ export interface IntendedUseParamsDataDto {
      */
     'trademarkIssuer'?: string;
 }
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const InvoiceActionsEnum = {
+    proforma: 'invoice/proforma',
+    invoice: 'invoice/invoice',
+    credit_note: 'invoice/credit-note'
+} as const;
+
+export type InvoiceActionsEnum = typeof InvoiceActionsEnum[keyof typeof InvoiceActionsEnum];
+
+
+/**
+ * @type InvoiceContactClientRef
+ * Either a populated InvoiceContactClientResponseDto or its id string.
+ * @export
+ */
+export type InvoiceContactClientRef = InvoiceContactClientResponseDto | string;
+
 /**
  * 
  * @export
@@ -8702,6 +9556,154 @@ export interface InvoiceContactCreateRequestDto {
 }
 
 
+/**
+ * 
+ * @export
+ * @interface InvoiceContactData
+ */
+export interface InvoiceContactData {
+    /**
+     * Unique identifier for the invoice contact.
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'invoiceContactId': string;
+    /**
+     * Whether this is a business contact or individual person.
+     * @type {boolean}
+     * @memberof InvoiceContactData
+     */
+    'isBusinessContact': boolean;
+    /**
+     * Contact\'s first name.
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'firstName': string;
+    /**
+     * Contact\'s last name.
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'lastName': string;
+    /**
+     * Business name (required when isBusinessContact is true).
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'businessName'?: string;
+    /**
+     * Contact\'s email address.
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'email': string;
+    /**
+     * Primary telephone number in international format.
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'telephone': string;
+    /**
+     * Mobile phone number in international format.
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'mobile'?: string;
+    /**
+     * Primary address line (street, number).
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'address1': string;
+    /**
+     * Secondary address line (building, floor, apartment).
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'address2'?: string;
+    /**
+     * Additional address information.
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'address3'?: string;
+    /**
+     * Postal/ZIP code.
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'postcode': string;
+    /**
+     * City name.
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'city': string;
+    /**
+     * Country code.
+     * @type {CountryEnum}
+     * @memberof InvoiceContactData
+     */
+    'country': CountryEnum;
+    /**
+     * State/province/region.
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'state'?: string;
+    /**
+     * Tax Identification Number (TIN/VAT number).
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'TIN'?: string;
+    /**
+     * Tax office name or code.
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'taxOffice'?: string;
+    /**
+     * Contact\'s profession or business activity.
+     * @type {string}
+     * @memberof InvoiceContactData
+     */
+    'profession'?: string;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface InvoiceContactInfoClientResponseDto
+ */
+export interface InvoiceContactInfoClientResponseDto {
+    /**
+     *  The first name of the individual designated as the billing contact.
+     * @type {string}
+     * @memberof InvoiceContactInfoClientResponseDto
+     */
+    'firstName': string;
+    /**
+     * The last name of the billing contact, complementing their first name for full identification.
+     * @type {string}
+     * @memberof InvoiceContactInfoClientResponseDto
+     */
+    'lastName': string;
+    /**
+     * The official name of the company associated with the billing contact, if applicable.
+     * @type {string}
+     * @memberof InvoiceContactInfoClientResponseDto
+     */
+    'companyName'?: string;
+    /**
+     * The unique identifier of the billing contact the snapshot was taken from.
+     * @type {string}
+     * @memberof InvoiceContactInfoClientResponseDto
+     */
+    'invoiceContact': string;
+}
 /**
  * 
  * @export
@@ -9169,6 +10171,93 @@ export interface InvoiceDocumentResponseDto {
 
 
 /**
+ * 
+ * @export
+ * @interface InvoiceInfoDto
+ */
+export interface InvoiceInfoDto {
+    /**
+     * Integration display title.
+     * @type {string}
+     * @memberof InvoiceInfoDto
+     */
+    'title': string;
+    /**
+     * Public HTTPS URL for the integration logo.
+     * @type {string}
+     * @memberof InvoiceInfoDto
+     */
+    'logo'?: string;
+    /**
+     * Short description of the integration.
+     * @type {string}
+     * @memberof InvoiceInfoDto
+     */
+    'description'?: string;
+    /**
+     * Locales supported by the integration.
+     * @type {Array<LanguageEnum>}
+     * @memberof InvoiceInfoDto
+     */
+    'supportedLanguages': Array<LanguageEnum>;
+    /**
+     * Platform events the integration can subscribe to.
+     * @type {Array<EventsEnum>}
+     * @memberof InvoiceInfoDto
+     */
+    'listenEvents'?: Array<EventsEnum>;
+    /**
+     * Roles required for this integration to operate.
+     * @type {Array<RolesEnum>}
+     * @memberof InvoiceInfoDto
+     */
+    'requiredRoles'?: Array<RolesEnum>;
+    /**
+     * 
+     * @type {AdminPanelDto}
+     * @memberof InvoiceInfoDto
+     */
+    'adminPanel'?: AdminPanelDto;
+    /**
+     * 
+     * @type {ClientPanelDto}
+     * @memberof InvoiceInfoDto
+     */
+    'clientPanel'?: ClientPanelDto;
+    /**
+     * URL to onboard/configure the integration.
+     * @type {string}
+     * @memberof InvoiceInfoDto
+     */
+    'onboardingUrl'?: string;
+    /**
+     * Configurable attributes that are used in the setup process. Each item is a concrete field DTO discriminated by its `type` literal. A `regexValidation` is at most 200 characters and compiles both as a JavaScript regular expression and in RE2, the linear-time engine that runs it, so it uses no backreferences and no lookarounds. Every value is stored in plain text except a `PASSWORD` one, which is sent to the integration and never stored: declare every credential (password, API key, token) as `PASSWORD`.
+     * @type {Array<AnyFieldDto>}
+     * @memberof InvoiceInfoDto
+     */
+    'setupAttributes'?: Array<AnyFieldDto>;
+    /**
+     * 
+     * @type {IntegrationAccountModeEnum}
+     * @memberof InvoiceInfoDto
+     */
+    'accountMode'?: IntegrationAccountModeEnum;
+    /**
+     * Countries supported by this invoice integration.
+     * @type {Array<CountryEnum>}
+     * @memberof InvoiceInfoDto
+     */
+    'supportedCountries'?: Array<CountryEnum>;
+    /**
+     * Types of invoice supported by this integration.
+     * @type {Array<InvoiceTypesEnum>}
+     * @memberof InvoiceInfoDto
+     */
+    'supportedTypes': Array<InvoiceTypesEnum>;
+}
+
+
+/**
  * Indicates the invoice frequency. If not set, the company\'s default invoice interval will be used when the value is null.
  * @export
  * @enum {string}
@@ -9200,6 +10289,135 @@ export const InvoiceItemActionsEnum = {
 } as const;
 
 export type InvoiceItemActionsEnum = typeof InvoiceItemActionsEnum[keyof typeof InvoiceItemActionsEnum];
+
+
+/**
+ * 
+ * @export
+ * @interface InvoiceItemDataDto
+ */
+export interface InvoiceItemDataDto {
+    /**
+     * Invoice-specific action type for this item.
+     * @type {InvoiceItemActionsEnum}
+     * @memberof InvoiceItemDataDto
+     */
+    'action': InvoiceItemActionsEnum;
+    /**
+     * Line amount before VAT, after discounts: what the line bills. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note. netAmount + vatAmount = the line gross amount. price, fee, couponDiscountValue, upgradeRemainder and subTotal are informational.
+     * @type {number}
+     * @memberof InvoiceItemDataDto
+     */
+    'netAmount': number;
+    /**
+     * VAT rate of the line as a percentage (e.g. 24 for 24%), 0-100, up to two decimal places.
+     * @type {number}
+     * @memberof InvoiceItemDataDto
+     */
+    'vatRate': number;
+    /**
+     * VAT charged on the line: netAmount × vatRate / 100 rounded half up, within 0.01. Decimal major units (not cents), up to two decimal places. netAmount + vatAmount = the line gross amount.
+     * @type {number}
+     * @memberof InvoiceItemDataDto
+     */
+    'vatAmount': number;
+    /**
+     * How VAT applies to the line. reverse_charge, outside_scope and exempt charge no VAT, so they come with vatRate 0.
+     * @type {VatTreatmentEnum}
+     * @memberof InvoiceItemDataDto
+     */
+    'treatment': VatTreatmentEnum;
+    /**
+     * Why no VAT is charged on the line (e.g. the legal reference printed on the invoice). Required when vatRate is 0 and treatment is not domestic: then non-blank, at most 500 characters. Absent or null elsewhere.
+     * @type {string}
+     * @memberof InvoiceItemDataDto
+     */
+    'exemptionReason'?: string;
+    /**
+     * The unique identifier for the product item.
+     * @type {string}
+     * @memberof InvoiceItemDataDto
+     */
+    'itemId'?: string;
+    /**
+     * Unique identifier for the product.
+     * @type {string}
+     * @memberof InvoiceItemDataDto
+     */
+    'productId': string;
+    /**
+     * Name of the product.
+     * @type {string}
+     * @memberof InvoiceItemDataDto
+     */
+    'productName': string;
+    /**
+     * Resource name associated with the product.
+     * @type {string}
+     * @memberof InvoiceItemDataDto
+     */
+    'resourceName': string;
+    /**
+     * Product-level attributes defined for the product type.
+     * @type {{ [key: string]: any; }}
+     * @memberof InvoiceItemDataDto
+     */
+    'productAttributes': { [key: string]: any; };
+    /**
+     * Item-specific attributes unique to this product instance.
+     * @type {{ [key: string]: any; }}
+     * @memberof InvoiceItemDataDto
+     */
+    'itemAttributes': { [key: string]: any; };
+    /**
+     * Data returned from the creation response.
+     * @type {{ [key: string]: any; }}
+     * @memberof InvoiceItemDataDto
+     */
+    'creationResponseData'?: { [key: string]: any; };
+    /**
+     * Start date of the product item.
+     * @type {string}
+     * @memberof InvoiceItemDataDto
+     */
+    'startDate': string;
+    /**
+     * End date of the product item.
+     * @type {string}
+     * @memberof InvoiceItemDataDto
+     */
+    'endDate': string;
+    /**
+     * The price of the product item without tax and discount.
+     * @type {number}
+     * @memberof InvoiceItemDataDto
+     */
+    'price'?: number;
+    /**
+     * The fee associated with the product item.
+     * @type {number}
+     * @memberof InvoiceItemDataDto
+     */
+    'fee'?: number;
+    /**
+     * The coupon discount value applied to the product item.
+     * @type {number}
+     * @memberof InvoiceItemDataDto
+     */
+    'couponDiscountValue'?: number;
+    /**
+     * The upgrade remainder value for the product item.
+     * @type {number}
+     * @memberof InvoiceItemDataDto
+     */
+    'upgradeRemainder'?: number;
+    /**
+     * The subtotal of the product item before tax and after discounts.
+     * @type {number}
+     * @memberof InvoiceItemDataDto
+     */
+    'subTotal'?: number;
+}
 
 
 /**
@@ -9303,6 +10521,81 @@ export type InvoiceLinkTypeEnum = typeof InvoiceLinkTypeEnum[keyof typeof Invoic
  * @export
  */
 export type InvoiceRef = InvoiceResponseDto | string;
+
+/**
+ * 
+ * @export
+ * @interface InvoiceRequestDto
+ */
+export interface InvoiceRequestDto {
+    /**
+     * Reference to parent invoice if applicable.
+     * @type {string}
+     * @memberof InvoiceRequestDto
+     */
+    'parentInvoiceId'?: string;
+    /**
+     * The core\'s identifier for the document being issued.
+     * @type {string}
+     * @memberof InvoiceRequestDto
+     */
+    'invoiceId'?: string;
+    /**
+     * Company data.
+     * @type {CompanyDataDto}
+     * @memberof InvoiceRequestDto
+     */
+    'company': CompanyDataDto;
+    /**
+     * Invoice contact data (without invoiceContactId).
+     * @type {InvoiceContactData}
+     * @memberof InvoiceRequestDto
+     */
+    'invoiceContact': InvoiceContactData;
+    /**
+     * Currency of the invoice.
+     * @type {CurrencyEnum}
+     * @memberof InvoiceRequestDto
+     */
+    'currency': CurrencyEnum;
+    /**
+     * Line items included in the invoice.
+     * @type {Array<InvoiceItemDataDto>}
+     * @memberof InvoiceRequestDto
+     */
+    'items': Array<InvoiceItemDataDto>;
+    /**
+     * List of transactions associated with this invoice.
+     * @type {Array<TransactionData>}
+     * @memberof InvoiceRequestDto
+     */
+    'transactions': Array<TransactionData>;
+    /**
+     * Document total before VAT: the sum of the items\' netAmount, within 0.01. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note.
+     * @type {number}
+     * @memberof InvoiceRequestDto
+     */
+    'netTotal': number;
+    /**
+     * Document VAT: the sum of the items\' vatAmount, within 0.01. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note.
+     * @type {number}
+     * @memberof InvoiceRequestDto
+     */
+    'vatTotal': number;
+    /**
+     * Gross invoice amount: netTotal + vatTotal, within 0.01. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note.
+     * @type {number}
+     * @memberof InvoiceRequestDto
+     */
+    'totalAmount': number;
+    /**
+     * Discount amount, already reflected in the items\' netAmount. Decimal major units (not cents), up to two decimal places.
+     * @type {number}
+     * @memberof InvoiceRequestDto
+     */
+    'discountAmount': number;
+}
+
 
 /**
  * 
@@ -9524,16 +10817,16 @@ export type IssueCategoryEnum = typeof IssueCategoryEnum[keyof typeof IssueCateg
 export interface IssueRequestDto {
     /**
      * The title of the issue.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof IssueRequestDto
      */
-    'title': Array<MultilangTextDto>;
+    'title': Array<object>;
     /**
      * 
-     * @type {MultilangTextDto}
+     * @type {object}
      * @memberof IssueRequestDto
      */
-    'description': MultilangTextDto;
+    'description': object;
     /**
      * 
      * @type {IssueCategoryEnum}
@@ -9554,10 +10847,10 @@ export interface IssueRequestDto {
     'resolved'?: boolean;
     /**
      * An array that determines the actions taken.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof IssueRequestDto
      */
-    'actionsDone'?: Array<MultilangTextDto>;
+    'actionsDone'?: Array<object>;
     /**
      * The unique identifier of the user associated with the issue.
      * @type {string}
@@ -9593,16 +10886,16 @@ export interface IssueRequestDto {
 export interface IssueResponseDto {
     /**
      * The title of the issue.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof IssueResponseDto
      */
-    'title': Array<MultilangTextDto>;
+    'title': Array<object>;
     /**
      * 
-     * @type {MultilangTextDto}
+     * @type {object}
      * @memberof IssueResponseDto
      */
-    'description': MultilangTextDto;
+    'description': object;
     /**
      * 
      * @type {IssueCategoryEnum}
@@ -9623,10 +10916,10 @@ export interface IssueResponseDto {
     'resolved'?: boolean;
     /**
      * An array that determines the actions taken.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof IssueResponseDto
      */
-    'actionsDone'?: Array<MultilangTextDto>;
+    'actionsDone'?: Array<object>;
     /**
      * The unique identifier for the issue.
      * @type {string}
@@ -9723,6 +11016,33 @@ export interface ItAdditionalDataDto {
      * @memberof ItAdditionalDataDto
      */
     'regCode': string;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface ItAdditionalDataUpdateDto
+ */
+export interface ItAdditionalDataUpdateDto {
+    /**
+     * The nationality of the contact
+     * @type {string}
+     * @memberof ItAdditionalDataUpdateDto
+     */
+    'nationality'?: string;
+    /**
+     * 
+     * @type {ItEntityTypeEnum}
+     * @memberof ItAdditionalDataUpdateDto
+     */
+    'entityType'?: ItEntityTypeEnum;
+    /**
+     * The registration code (e.g. codice fiscal, document number, VAT number or numeric tax code) of the contact
+     * @type {string}
+     * @memberof ItAdditionalDataUpdateDto
+     */
+    'regCode'?: string;
 }
 
 
@@ -9949,10 +11269,10 @@ export interface ItemClientResponseDto {
     'productCategory'?: ProductCategory;
     /**
      * An array of multilingual representations for the product category\'s title. Each entry provides the title in a specific language.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof ItemClientResponseDto
      */
-    'productCategoryTitle'?: Array<MultilangTextDto>;
+    'productCategoryTitle'?: Array<object>;
     /**
      * Indicates whether the item has been transferred to a different registrar, such as when a domain is moved to another provider.
      * @type {boolean}
@@ -10106,6 +11426,97 @@ export interface ItemClientResponseDto {
 }
 
 
+/**
+ * 
+ * @export
+ * @interface ItemDataDto
+ */
+export interface ItemDataDto {
+    /**
+     * The unique identifier for the product item.
+     * @type {string}
+     * @memberof ItemDataDto
+     */
+    'itemId'?: string;
+    /**
+     * Unique identifier for the product.
+     * @type {string}
+     * @memberof ItemDataDto
+     */
+    'productId': string;
+    /**
+     * Name of the product.
+     * @type {string}
+     * @memberof ItemDataDto
+     */
+    'productName': string;
+    /**
+     * Resource name associated with the product.
+     * @type {string}
+     * @memberof ItemDataDto
+     */
+    'resourceName': string;
+    /**
+     * Product-level attributes defined for the product type.
+     * @type {object}
+     * @memberof ItemDataDto
+     */
+    'productAttributes': object;
+    /**
+     * Item-specific attributes unique to this product instance.
+     * @type {object}
+     * @memberof ItemDataDto
+     */
+    'itemAttributes': object;
+    /**
+     * Data returned from the creation response.
+     * @type {object}
+     * @memberof ItemDataDto
+     */
+    'creationResponseData'?: object;
+    /**
+     * Start date of the product item.
+     * @type {string}
+     * @memberof ItemDataDto
+     */
+    'startDate': string;
+    /**
+     * End date of the product item.
+     * @type {string}
+     * @memberof ItemDataDto
+     */
+    'endDate': string;
+    /**
+     * The price of the product item without tax and discount.
+     * @type {number}
+     * @memberof ItemDataDto
+     */
+    'price'?: number;
+    /**
+     * The fee associated with the product item.
+     * @type {number}
+     * @memberof ItemDataDto
+     */
+    'fee'?: number;
+    /**
+     * The coupon discount value applied to the product item.
+     * @type {number}
+     * @memberof ItemDataDto
+     */
+    'couponDiscountValue'?: number;
+    /**
+     * The upgrade remainder value for the product item.
+     * @type {number}
+     * @memberof ItemDataDto
+     */
+    'upgradeRemainder'?: number;
+    /**
+     * The subtotal of the product item before tax and after discounts.
+     * @type {number}
+     * @memberof ItemDataDto
+     */
+    'subTotal'?: number;
+}
 /**
  * 
  * @export
@@ -10437,10 +11848,10 @@ export interface ItemResponseDto {
     'productCategory'?: ProductCategory;
     /**
      * An array of multilingual representations for the product category\'s title. Each entry provides the title in a specific language.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof ItemResponseDto
      */
-    'productCategoryTitle'?: Array<MultilangTextDto>;
+    'productCategoryTitle'?: Array<object>;
     /**
      * Indicates whether the item has been transferred to a different registrar, such as when a domain is moved to another provider.
      * @type {boolean}
@@ -10681,10 +12092,10 @@ export interface ItemTransferPreviewResponseDto {
     'productCategory'?: ProductCategory;
     /**
      * An array of multilingual representations for the product category\'s title. Each entry provides the title in a specific language.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof ItemTransferPreviewResponseDto
      */
-    'productCategoryTitle'?: Array<MultilangTextDto>;
+    'productCategoryTitle'?: Array<object>;
     /**
      * Indicates whether the item has been transferred to a different registrar, such as when a domain is moved to another provider.
      * @type {boolean}
@@ -10884,6 +12295,50 @@ export interface ItemUpdateRequestDto {
 /**
  * 
  * @export
+ * @interface JwtDto
+ */
+export interface JwtDto {
+    /**
+     * The JWT payload containing user and company information.
+     * @type {JwtPayloadDto}
+     * @memberof JwtDto
+     */
+    'jwt': JwtPayloadDto;
+}
+/**
+ * 
+ * @export
+ * @interface JwtPayloadDto
+ */
+export interface JwtPayloadDto {
+    /**
+     * The unique identifier for the integration.
+     * @type {string}
+     * @memberof JwtPayloadDto
+     */
+    'integrationId': string;
+    /**
+     * The unique identifier for the user who triggered the API call.
+     * @type {string}
+     * @memberof JwtPayloadDto
+     */
+    'userId'?: string;
+    /**
+     * The unique identifier for the company.
+     * @type {string}
+     * @memberof JwtPayloadDto
+     */
+    'companyId': string;
+    /**
+     * The roles accepted by the company for this integration.
+     * @type {Array<RolesEnum>}
+     * @memberof JwtPayloadDto
+     */
+    'acceptedRoles': Array<RolesEnum>;
+}
+/**
+ * 
+ * @export
  * @interface LanguageDto
  */
 export interface LanguageDto {
@@ -10903,7 +12358,7 @@ export interface LanguageDto {
 
 
 /**
- * 
+ * Specifies the user\'s preferred default language, primarily used for localization of notifications and user-facing content.
  * @export
  * @enum {string}
  */
@@ -11314,18 +12769,6 @@ export type Menu1 = MenuDtoWithSubmenu | MenuDtoWithUrl;
  */
 export interface MenuDtoWithSubmenu {
     /**
-     * Type of the menu item.
-     * @type {string}
-     * @memberof MenuDtoWithSubmenu
-     */
-    'type': MenuDtoWithSubmenuTypeEnum;
-    /**
-     * List of tabs that will appear in the submenu.
-     * @type {Array<TabDto>}
-     * @memberof MenuDtoWithSubmenu
-     */
-    'submenu': Array<TabDto>;
-    /**
      * Icon for the menu item.
      * @type {string}
      * @memberof MenuDtoWithSubmenu
@@ -11337,6 +12780,18 @@ export interface MenuDtoWithSubmenu {
      * @memberof MenuDtoWithSubmenu
      */
     'label': string;
+    /**
+     * Type of the menu item.
+     * @type {string}
+     * @memberof MenuDtoWithSubmenu
+     */
+    'type': MenuDtoWithSubmenuTypeEnum;
+    /**
+     * List of tabs that will appear in the submenu.
+     * @type {Array<TabDto>}
+     * @memberof MenuDtoWithSubmenu
+     */
+    'submenu': Array<TabDto>;
 }
 
 export const MenuDtoWithSubmenuTypeEnum = {
@@ -11352,18 +12807,6 @@ export type MenuDtoWithSubmenuTypeEnum = typeof MenuDtoWithSubmenuTypeEnum[keyof
  */
 export interface MenuDtoWithUrl {
     /**
-     * Type of the menu item.
-     * @type {string}
-     * @memberof MenuDtoWithUrl
-     */
-    'type': MenuDtoWithUrlTypeEnum;
-    /**
-     * URL associated with the menu item.
-     * @type {string}
-     * @memberof MenuDtoWithUrl
-     */
-    'url': string;
-    /**
      * Icon for the menu item.
      * @type {string}
      * @memberof MenuDtoWithUrl
@@ -11375,6 +12818,18 @@ export interface MenuDtoWithUrl {
      * @memberof MenuDtoWithUrl
      */
     'label': string;
+    /**
+     * Type of the menu item.
+     * @type {string}
+     * @memberof MenuDtoWithUrl
+     */
+    'type': MenuDtoWithUrlTypeEnum;
+    /**
+     * URL associated with the menu item.
+     * @type {string}
+     * @memberof MenuDtoWithUrl
+     */
+    'url': string;
 }
 
 export const MenuDtoWithUrlTypeEnum = {
@@ -11427,10 +12882,10 @@ export interface MultiSelectFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof MultiSelectFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -11457,10 +12912,10 @@ export interface MultiSelectFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof MultiSelectFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -11480,27 +12935,6 @@ export const MultiSelectFieldDtoTypeEnum = {
 } as const;
 
 export type MultiSelectFieldDtoTypeEnum = typeof MultiSelectFieldDtoTypeEnum[keyof typeof MultiSelectFieldDtoTypeEnum];
-
-/**
- * 
- * @export
- * @interface MultilangTextDto
- */
-export interface MultilangTextDto {
-    /**
-     * 
-     * @type {LanguageEnum}
-     * @memberof MultilangTextDto
-     */
-    'language': LanguageEnum;
-    /**
-     * The text content in the specified language.
-     * @type {string}
-     * @memberof MultilangTextDto
-     */
-    'text': string;
-}
-
 
 /**
  * 
@@ -11578,18 +13012,6 @@ export type NlLegalTypeEnum = typeof NlLegalTypeEnum[keyof typeof NlLegalTypeEnu
  */
 export interface NotificationInfoDto {
     /**
-     * 
-     * @type {NotificationMessageTypeEnum}
-     * @memberof NotificationInfoDto
-     */
-    'type': NotificationMessageTypeEnum;
-    /**
-     * Optional metering units for pay-per-use billing.
-     * @type {Array<UnitDto>}
-     * @memberof NotificationInfoDto
-     */
-    'payPerUseUnits'?: Array<UnitDto>;
-    /**
      * Integration display title.
      * @type {string}
      * @memberof NotificationInfoDto
@@ -11644,16 +13066,34 @@ export interface NotificationInfoDto {
      */
     'onboardingUrl'?: string;
     /**
-     * Configurable attributes that are used in the setup process. Each item is a concrete field DTO discriminated by its `type` literal.
+     * Configurable attributes that are used in the setup process. Each item is a concrete field DTO discriminated by its `type` literal. A `regexValidation` is at most 200 characters and compiles both as a JavaScript regular expression and in RE2, the linear-time engine that runs it, so it uses no backreferences and no lookarounds. Every value is stored in plain text except a `PASSWORD` one, which is sent to the integration and never stored: declare every credential (password, API key, token) as `PASSWORD`.
      * @type {Array<AnyFieldDto>}
      * @memberof NotificationInfoDto
      */
     'setupAttributes'?: Array<AnyFieldDto>;
+    /**
+     * 
+     * @type {IntegrationAccountModeEnum}
+     * @memberof NotificationInfoDto
+     */
+    'accountMode'?: IntegrationAccountModeEnum;
+    /**
+     * 
+     * @type {NotificationMessageTypeEnum}
+     * @memberof NotificationInfoDto
+     */
+    'type': NotificationMessageTypeEnum;
+    /**
+     * Optional metering units for pay-per-use billing.
+     * @type {Array<UnitDto>}
+     * @memberof NotificationInfoDto
+     */
+    'payPerUseUnits'?: Array<UnitDto>;
 }
 
 
 /**
- * 
+ * The notification type of the template.
  * @export
  * @enum {string}
  */
@@ -11667,6 +13107,44 @@ export const NotificationMessageTypeEnum = {
 export type NotificationMessageTypeEnum = typeof NotificationMessageTypeEnum[keyof typeof NotificationMessageTypeEnum];
 
 
+/**
+ * 
+ * @export
+ * @interface NotificationSendRequestDto
+ */
+export interface NotificationSendRequestDto {
+    /**
+     * Unique identifier for the notification.
+     * @type {string}
+     * @memberof NotificationSendRequestDto
+     */
+    'notificationId': string;
+    /**
+     * 
+     * @type {Sender}
+     * @memberof NotificationSendRequestDto
+     */
+    'sender': Sender;
+    /**
+     * 
+     * @type {Receiver}
+     * @memberof NotificationSendRequestDto
+     */
+    'receiver': Receiver;
+}
+/**
+ * 
+ * @export
+ * @interface NotificationSendResponseDto
+ */
+export interface NotificationSendResponseDto {
+    /**
+     * Unique identifier for the sent notification.
+     * @type {string}
+     * @memberof NotificationSendResponseDto
+     */
+    'notificationId': string;
+}
 /**
  * 
  * @export
@@ -11833,10 +13311,10 @@ export interface NumberFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof NumberFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -11863,10 +13341,10 @@ export interface NumberFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof NumberFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -11888,7 +13366,7 @@ export const NumberFieldDtoTypeEnum = {
 export type NumberFieldDtoTypeEnum = typeof NumberFieldDtoTypeEnum[keyof typeof NumberFieldDtoTypeEnum];
 
 /**
- * 
+ * Method by which the action\'s URL should be opened.
  * @export
  * @enum {string}
  */
@@ -12096,6 +13574,39 @@ export interface PaginatedResponse {
     'totalResults': number;
 }
 /**
+ * 
+ * @export
+ * @interface PanelActionDto
+ */
+export interface PanelActionDto {
+    /**
+     * Name of the icon to display for the action.
+     * @type {string}
+     * @memberof PanelActionDto
+     */
+    'icon': string;
+    /**
+     * Text label for the action.
+     * @type {string}
+     * @memberof PanelActionDto
+     */
+    'label'?: string;
+    /**
+     * 
+     * @type {OpenMethodEnum}
+     * @memberof PanelActionDto
+     */
+    'openMethod': OpenMethodEnum;
+    /**
+     * URL to navigate to when the action is triggered.
+     * @type {string}
+     * @memberof PanelActionDto
+     */
+    'url': string;
+}
+
+
+/**
  * @type ParentItem
  * Captures the identifier of the immediately preceding item from which this item derives, in scenarios where it is not the primary item (e.g., during creation or transfer).
  * @export
@@ -12140,10 +13651,10 @@ export interface PasswordFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof PasswordFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -12170,10 +13681,10 @@ export interface PasswordFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof PasswordFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -12193,6 +13704,33 @@ export const PasswordFieldDtoTypeEnum = {
 } as const;
 
 export type PasswordFieldDtoTypeEnum = typeof PasswordFieldDtoTypeEnum[keyof typeof PasswordFieldDtoTypeEnum];
+
+/**
+ * 
+ * @export
+ * @interface PaymentMethodDto
+ */
+export interface PaymentMethodDto {
+    /**
+     * 
+     * @type {PaymentMethodsEnum}
+     * @memberof PaymentMethodDto
+     */
+    'name': PaymentMethodsEnum;
+    /**
+     * Whether the method is shown prominently, ahead of the rest
+     * @type {boolean}
+     * @memberof PaymentMethodDto
+     */
+    'featured': boolean;
+    /**
+     * Whether the method starts out selected
+     * @type {boolean}
+     * @memberof PaymentMethodDto
+     */
+    'prechecked': boolean;
+}
+
 
 /**
  * The payment method used by the company. This can be used for purchasing services or may reflect a pre-paid amount.
@@ -12313,10 +13851,10 @@ export interface PhoneFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof PhoneFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -12343,10 +13881,10 @@ export interface PhoneFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof PhoneFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -12411,10 +13949,10 @@ export interface PolicyPricesRequestDto {
     'offerSetupPrice'?: number;
     /**
      * Text that describes the offer and the languege the text is writen on.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof PolicyPricesRequestDto
      */
-    'offerText'?: Array<MultilangTextDto>;
+    'offerText'?: Array<object>;
     /**
      * An optional field containing dynamic pricing details based on specific attributes, such as hardware specifications or additional features.
      * @type {Array<DynamicPriceDto>}
@@ -12474,10 +14012,10 @@ export interface PolicyPricesResponseDto {
     'offerSetupPrice'?: number;
     /**
      * Text that describes the offer and the languege the text is writen on.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof PolicyPricesResponseDto
      */
-    'offerText'?: Array<MultilangTextDto>;
+    'offerText'?: Array<object>;
     /**
      * An optional field containing dynamic pricing details based on specific attributes, such as hardware specifications or additional features.
      * @type {Array<DynamicPriceDto>}
@@ -12734,10 +14272,10 @@ export interface PricesDto {
     'offerSetupPrice'?: number;
     /**
      * Text that describes the offer and the languege the text is writen on.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof PricesDto
      */
-    'offerText'?: Array<MultilangTextDto>;
+    'offerText'?: Array<object>;
     /**
      * An optional field containing dynamic pricing details based on specific attributes, such as hardware specifications or additional features.
      * @type {Array<DynamicPriceDto>}
@@ -12779,7 +14317,7 @@ export interface ProAdditionalDataDto {
     'licenceNumber'?: string;
 }
 /**
- * 
+ * Actions supported by this integration.
  * @export
  * @enum {string}
  */
@@ -12947,6 +14485,262 @@ export type ProductCategorySortOrderEnum = typeof ProductCategorySortOrderEnum[k
 
 
 /**
+ * 
+ * @export
+ * @interface ProductCreateRequestDto
+ */
+export interface ProductCreateRequestDto {
+    /**
+     * The client\'s data for the request.
+     * @type {ClientDataDto}
+     * @memberof ProductCreateRequestDto
+     */
+    'clientData': ClientDataDto;
+    /**
+     * The data for the new product item to be created.
+     * @type {ProductItemDataDto}
+     * @memberof ProductCreateRequestDto
+     */
+    'itemData': ProductItemDataDto;
+}
+/**
+ * 
+ * @export
+ * @interface ProductCreateResponseDto
+ */
+export interface ProductCreateResponseDto {
+    /**
+     * The status of the response, indicating the outcome of the creation.
+     * @type {ResponseStatusEnum}
+     * @memberof ProductCreateResponseDto
+     */
+    'status': ResponseStatusEnum;
+    /**
+     * The unique identifier of the product item that was created.
+     * @type {string}
+     * @memberof ProductCreateResponseDto
+     */
+    'itemId'?: string;
+    /**
+     * The outbox action identifier, echoed verbatim from the X-Idempotency-Key header sent by the core, used for correlation and anti-replay.
+     * @type {string}
+     * @memberof ProductCreateResponseDto
+     */
+    'outboxId': string;
+    /**
+     * Optional data associated with the creation response.
+     * @type {object}
+     * @memberof ProductCreateResponseDto
+     */
+    'data'?: object;
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof ProductCreateResponseDto
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof ProductCreateResponseDto
+     */
+    'message': string;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface ProductDeleteRequestDto
+ */
+export interface ProductDeleteRequestDto {
+    /**
+     * The client\'s data initiating the request.
+     * @type {ClientDataDto}
+     * @memberof ProductDeleteRequestDto
+     */
+    'clientData': ClientDataDto;
+    /**
+     * The data of the product item to be deleted.
+     * @type {ProductItemDataDto}
+     * @memberof ProductDeleteRequestDto
+     */
+    'itemData': ProductItemDataDto;
+}
+/**
+ * 
+ * @export
+ * @interface ProductDeleteResponseDto
+ */
+export interface ProductDeleteResponseDto {
+    /**
+     * The status of the response, indicating the outcome of the deletion.
+     * @type {ResponseStatusEnum}
+     * @memberof ProductDeleteResponseDto
+     */
+    'status': ResponseStatusEnum;
+    /**
+     * The unique identifier of the product item that was deleted.
+     * @type {string}
+     * @memberof ProductDeleteResponseDto
+     */
+    'itemId'?: string;
+    /**
+     * The outbox action identifier, echoed verbatim from the X-Idempotency-Key header sent by the core, used for correlation and anti-replay.
+     * @type {string}
+     * @memberof ProductDeleteResponseDto
+     */
+    'outboxId': string;
+    /**
+     * Optional data associated with the deletion response.
+     * @type {object}
+     * @memberof ProductDeleteResponseDto
+     */
+    'data'?: object;
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof ProductDeleteResponseDto
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof ProductDeleteResponseDto
+     */
+    'message': string;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface ProductDowngradableRequestDto
+ */
+export interface ProductDowngradableRequestDto {
+    /**
+     * The client\'s data for the request.
+     * @type {ClientDataDto}
+     * @memberof ProductDowngradableRequestDto
+     */
+    'clientData': ClientDataDto;
+    /**
+     * The data of the product item to be checked.
+     * @type {ProductItemDataDto}
+     * @memberof ProductDowngradableRequestDto
+     */
+    'itemData': ProductItemDataDto;
+}
+/**
+ * 
+ * @export
+ * @interface ProductDowngradableResponseDto
+ */
+export interface ProductDowngradableResponseDto {
+    /**
+     * The status of the response, indicating success or failure.
+     * @type {ResponseStatusEnum}
+     * @memberof ProductDowngradableResponseDto
+     */
+    'status': ResponseStatusEnum;
+    /**
+     * The unique identifier of the product item being checked.
+     * @type {string}
+     * @memberof ProductDowngradableResponseDto
+     */
+    'itemId'?: string;
+    /**
+     * Optional data associated with the downgradable check.
+     * @type {object}
+     * @memberof ProductDowngradableResponseDto
+     */
+    'data'?: object;
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof ProductDowngradableResponseDto
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof ProductDowngradableResponseDto
+     */
+    'message': string;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface ProductDowngradeRequestDto
+ */
+export interface ProductDowngradeRequestDto {
+    /**
+     * The client\'s data for the request.
+     * @type {ClientDataDto}
+     * @memberof ProductDowngradeRequestDto
+     */
+    'clientData': ClientDataDto;
+    /**
+     * The data of the product item to be downgraded.
+     * @type {ProductItemDataDto}
+     * @memberof ProductDowngradeRequestDto
+     */
+    'itemData': ProductItemDataDto;
+    /**
+     * The data of the product item before the downgrade.
+     * @type {ProductItemDataDto}
+     * @memberof ProductDowngradeRequestDto
+     */
+    'previousItemData'?: ProductItemDataDto;
+}
+/**
+ * 
+ * @export
+ * @interface ProductDowngradeResponseDto
+ */
+export interface ProductDowngradeResponseDto {
+    /**
+     * The status of the response, indicating the outcome of the downgrade.
+     * @type {ResponseStatusEnum}
+     * @memberof ProductDowngradeResponseDto
+     */
+    'status': ResponseStatusEnum;
+    /**
+     * The unique identifier of the product item that was downgraded.
+     * @type {string}
+     * @memberof ProductDowngradeResponseDto
+     */
+    'itemId'?: string;
+    /**
+     * The outbox action identifier, echoed verbatim from the X-Idempotency-Key header sent by the core, used for correlation and anti-replay.
+     * @type {string}
+     * @memberof ProductDowngradeResponseDto
+     */
+    'outboxId': string;
+    /**
+     * Optional data associated with the downgrade response.
+     * @type {object}
+     * @memberof ProductDowngradeResponseDto
+     */
+    'data'?: object;
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof ProductDowngradeResponseDto
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof ProductDowngradeResponseDto
+     */
+    'message': string;
+}
+
+
+/**
  * @type ProductId
  * A unique identifier for the specific product associated with this item.
  * @export
@@ -12959,36 +14753,6 @@ export type ProductId = ProductResponseDto | string;
  * @interface ProductInfoDto
  */
 export interface ProductInfoDto {
-    /**
-     * Configurable attributes that apply at the product level.
-     * @type {Array<AttributeFieldDto>}
-     * @memberof ProductInfoDto
-     */
-    'productAttributes'?: Array<AttributeFieldDto>;
-    /**
-     * Configurable attributes that apply at the item level.
-     * @type {Array<AttributeFieldDto>}
-     * @memberof ProductInfoDto
-     */
-    'itemAttributes'?: Array<AttributeFieldDto>;
-    /**
-     * Optional metering units for pay-per-use billing.
-     * @type {Array<UnitDto>}
-     * @memberof ProductInfoDto
-     */
-    'payPerUseUnits'?: Array<UnitDto>;
-    /**
-     * Mapping of field names used in provider responses.
-     * @type {{ [key: string]: string; }}
-     * @memberof ProductInfoDto
-     */
-    'responseDataFieldNames'?: { [key: string]: string; };
-    /**
-     * Actions supported by this integration.
-     * @type {Array<ProductActionsEnum>}
-     * @memberof ProductInfoDto
-     */
-    'supportedActions': Array<ProductActionsEnum>;
     /**
      * Integration display title.
      * @type {string}
@@ -13044,18 +14808,219 @@ export interface ProductInfoDto {
      */
     'onboardingUrl'?: string;
     /**
-     * Configurable attributes that are used in the setup process. Each item is a concrete field DTO discriminated by its `type` literal.
+     * Configurable attributes that are used in the setup process. Each item is a concrete field DTO discriminated by its `type` literal. A `regexValidation` is at most 200 characters and compiles both as a JavaScript regular expression and in RE2, the linear-time engine that runs it, so it uses no backreferences and no lookarounds. Every value is stored in plain text except a `PASSWORD` one, which is sent to the integration and never stored: declare every credential (password, API key, token) as `PASSWORD`.
      * @type {Array<AnyFieldDto>}
      * @memberof ProductInfoDto
      */
     'setupAttributes'?: Array<AnyFieldDto>;
+    /**
+     * 
+     * @type {IntegrationAccountModeEnum}
+     * @memberof ProductInfoDto
+     */
+    'accountMode'?: IntegrationAccountModeEnum;
+    /**
+     * Configurable attributes that apply at the product level.
+     * @type {Array<AttributeFieldDto>}
+     * @memberof ProductInfoDto
+     */
+    'productAttributes'?: Array<AttributeFieldDto>;
+    /**
+     * Configurable attributes that apply at the item level.
+     * @type {Array<AttributeFieldDto>}
+     * @memberof ProductInfoDto
+     */
+    'itemAttributes'?: Array<AttributeFieldDto>;
+    /**
+     * Optional metering units for pay-per-use billing.
+     * @type {Array<UnitDto>}
+     * @memberof ProductInfoDto
+     */
+    'payPerUseUnits'?: Array<UnitDto>;
+    /**
+     * Mapping of field names used in provider responses.
+     * @type {{ [key: string]: string; }}
+     * @memberof ProductInfoDto
+     */
+    'responseDataFieldNames'?: { [key: string]: string; };
+    /**
+     * Actions supported by this integration.
+     * @type {Array<ProductActionsEnum>}
+     * @memberof ProductInfoDto
+     */
+    'supportedActions': Array<ProductActionsEnum>;
 }
+
+
+/**
+ * 
+ * @export
+ * @interface ProductItemDataDto
+ */
+export interface ProductItemDataDto {
+    /**
+     * Product-specific action type for this item.
+     * @type {ProductActionsEnum}
+     * @memberof ProductItemDataDto
+     */
+    'action'?: ProductActionsEnum;
+    /**
+     * The unique identifier for the product item.
+     * @type {string}
+     * @memberof ProductItemDataDto
+     */
+    'itemId'?: string;
+    /**
+     * Unique identifier for the product.
+     * @type {string}
+     * @memberof ProductItemDataDto
+     */
+    'productId': string;
+    /**
+     * Name of the product.
+     * @type {string}
+     * @memberof ProductItemDataDto
+     */
+    'productName': string;
+    /**
+     * Resource name associated with the product.
+     * @type {string}
+     * @memberof ProductItemDataDto
+     */
+    'resourceName': string;
+    /**
+     * Product-level attributes defined for the product type.
+     * @type {{ [key: string]: any; }}
+     * @memberof ProductItemDataDto
+     */
+    'productAttributes': { [key: string]: any; };
+    /**
+     * Item-specific attributes unique to this product instance.
+     * @type {{ [key: string]: any; }}
+     * @memberof ProductItemDataDto
+     */
+    'itemAttributes': { [key: string]: any; };
+    /**
+     * Data returned from the creation response.
+     * @type {{ [key: string]: any; }}
+     * @memberof ProductItemDataDto
+     */
+    'creationResponseData'?: { [key: string]: any; };
+    /**
+     * Start date of the product item.
+     * @type {string}
+     * @memberof ProductItemDataDto
+     */
+    'startDate': string;
+    /**
+     * End date of the product item.
+     * @type {string}
+     * @memberof ProductItemDataDto
+     */
+    'endDate': string;
+    /**
+     * The price of the product item without tax and discount.
+     * @type {number}
+     * @memberof ProductItemDataDto
+     */
+    'price'?: number;
+    /**
+     * The fee associated with the product item.
+     * @type {number}
+     * @memberof ProductItemDataDto
+     */
+    'fee'?: number;
+    /**
+     * The coupon discount value applied to the product item.
+     * @type {number}
+     * @memberof ProductItemDataDto
+     */
+    'couponDiscountValue'?: number;
+    /**
+     * The upgrade remainder value for the product item.
+     * @type {number}
+     * @memberof ProductItemDataDto
+     */
+    'upgradeRemainder'?: number;
+    /**
+     * The subtotal of the product item before tax and after discounts.
+     * @type {number}
+     * @memberof ProductItemDataDto
+     */
+    'subTotal'?: number;
+}
+
+
 /**
  * @type ProductRef
  * Either a populated ProductResponseDto or its id string.
  * @export
  */
 export type ProductRef = ProductResponseDto | string;
+
+/**
+ * 
+ * @export
+ * @interface ProductRenewRequestDto
+ */
+export interface ProductRenewRequestDto {
+    /**
+     * The client\'s data for the request.
+     * @type {ClientDataDto}
+     * @memberof ProductRenewRequestDto
+     */
+    'clientData': ClientDataDto;
+    /**
+     * The data of the product item to be renewed.
+     * @type {ProductItemDataDto}
+     * @memberof ProductRenewRequestDto
+     */
+    'itemData': ProductItemDataDto;
+}
+/**
+ * 
+ * @export
+ * @interface ProductRenewResponseDto
+ */
+export interface ProductRenewResponseDto {
+    /**
+     * The status of the response, indicating the outcome of the renewal.
+     * @type {ResponseStatusEnum}
+     * @memberof ProductRenewResponseDto
+     */
+    'status': ResponseStatusEnum;
+    /**
+     * The unique identifier of the product item that was renewed.
+     * @type {string}
+     * @memberof ProductRenewResponseDto
+     */
+    'itemId'?: string;
+    /**
+     * The outbox action identifier, echoed verbatim from the X-Idempotency-Key header sent by the core, used for correlation and anti-replay.
+     * @type {string}
+     * @memberof ProductRenewResponseDto
+     */
+    'outboxId': string;
+    /**
+     * Optional data associated with the renewal response.
+     * @type {object}
+     * @memberof ProductRenewResponseDto
+     */
+    'data'?: object;
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof ProductRenewResponseDto
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof ProductRenewResponseDto
+     */
+    'message': string;
+}
+
 
 /**
  * 
@@ -13089,10 +15054,10 @@ export interface ProductRequestDto {
     'activated'?: boolean;
     /**
      * An array of objects where each object contains the product description and its corresponding language. This enables multilingual support, allowing the product description to be displayed in various languages.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof ProductRequestDto
      */
-    'description'?: Array<MultilangTextDto>;
+    'description'?: Array<object>;
     /**
      * Specifies whether the product requires a domain name for its functionality or activation. This is applicable to products that are dependent on an associated domain. The default value is false.
      * @type {boolean}
@@ -13278,10 +15243,10 @@ export interface ProductResponseDto {
     'activated'?: boolean;
     /**
      * An array of objects where each object contains the product description and its corresponding language. This enables multilingual support, allowing the product description to be displayed in various languages.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof ProductResponseDto
      */
-    'description'?: Array<MultilangTextDto>;
+    'description'?: Array<object>;
     /**
      * Specifies whether the product requires a domain name for its functionality or activation. This is applicable to products that are dependent on an associated domain. The default value is false.
      * @type {boolean}
@@ -13492,6 +15457,134 @@ export interface ProductResponseDto {
 /**
  * 
  * @export
+ * @interface ProductSuspendRequestDto
+ */
+export interface ProductSuspendRequestDto {
+    /**
+     * The client\'s data for the request.
+     * @type {ClientDataDto}
+     * @memberof ProductSuspendRequestDto
+     */
+    'clientData': ClientDataDto;
+    /**
+     * The data of the product item to be suspended.
+     * @type {ProductItemDataDto}
+     * @memberof ProductSuspendRequestDto
+     */
+    'itemData': ProductItemDataDto;
+}
+/**
+ * 
+ * @export
+ * @interface ProductSuspendResponseDto
+ */
+export interface ProductSuspendResponseDto {
+    /**
+     * The status of the response, indicating the outcome of the suspend operation.
+     * @type {ResponseStatusEnum}
+     * @memberof ProductSuspendResponseDto
+     */
+    'status': ResponseStatusEnum;
+    /**
+     * The unique identifier of the product item that was suspended.
+     * @type {string}
+     * @memberof ProductSuspendResponseDto
+     */
+    'itemId'?: string;
+    /**
+     * The outbox action identifier, echoed verbatim from the X-Idempotency-Key header sent by the core, used for correlation and anti-replay.
+     * @type {string}
+     * @memberof ProductSuspendResponseDto
+     */
+    'outboxId': string;
+    /**
+     * Optional data associated with the suspend response.
+     * @type {object}
+     * @memberof ProductSuspendResponseDto
+     */
+    'data'?: object;
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof ProductSuspendResponseDto
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof ProductSuspendResponseDto
+     */
+    'message': string;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface ProductUnsuspendRequestDto
+ */
+export interface ProductUnsuspendRequestDto {
+    /**
+     * The client\'s data for the request.
+     * @type {ClientDataDto}
+     * @memberof ProductUnsuspendRequestDto
+     */
+    'clientData': ClientDataDto;
+    /**
+     * The data of the product item to be unsuspended.
+     * @type {ProductItemDataDto}
+     * @memberof ProductUnsuspendRequestDto
+     */
+    'itemData': ProductItemDataDto;
+}
+/**
+ * 
+ * @export
+ * @interface ProductUnsuspendResponseDto
+ */
+export interface ProductUnsuspendResponseDto {
+    /**
+     * The status of the response, indicating the outcome of the unsuspend operation.
+     * @type {ResponseStatusEnum}
+     * @memberof ProductUnsuspendResponseDto
+     */
+    'status': ResponseStatusEnum;
+    /**
+     * The unique identifier of the product item that was unsuspended.
+     * @type {string}
+     * @memberof ProductUnsuspendResponseDto
+     */
+    'itemId'?: string;
+    /**
+     * The outbox action identifier, echoed verbatim from the X-Idempotency-Key header sent by the core, used for correlation and anti-replay.
+     * @type {string}
+     * @memberof ProductUnsuspendResponseDto
+     */
+    'outboxId': string;
+    /**
+     * Optional data associated with the unsuspend response.
+     * @type {object}
+     * @memberof ProductUnsuspendResponseDto
+     */
+    'data'?: object;
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof ProductUnsuspendResponseDto
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof ProductUnsuspendResponseDto
+     */
+    'message': string;
+}
+
+
+/**
+ * 
+ * @export
  * @interface ProductUpdateRequestDto
  */
 export interface ProductUpdateRequestDto {
@@ -13515,10 +15608,10 @@ export interface ProductUpdateRequestDto {
     'hasDynamicPrices': boolean;
     /**
      * An array of objects where each object contains the product description and its corresponding language. This enables multilingual support, allowing the product description to be displayed in various languages.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof ProductUpdateRequestDto
      */
-    'description': Array<MultilangTextDto>;
+    'description': Array<object>;
     /**
      * The number of days prior to the product\'s expiration date during which the product can be renewed. For instance, a value of 5 allows renewal starting 5 days before the expiration date.
      * @type {number}
@@ -13657,6 +15750,134 @@ export interface ProductUpdateRequestDto {
 /**
  * 
  * @export
+ * @interface ProductUpgradableRequestDto
+ */
+export interface ProductUpgradableRequestDto {
+    /**
+     * The client\'s data for the request.
+     * @type {ClientDataDto}
+     * @memberof ProductUpgradableRequestDto
+     */
+    'clientData': ClientDataDto;
+    /**
+     * The data of the product item to be checked.
+     * @type {ProductItemDataDto}
+     * @memberof ProductUpgradableRequestDto
+     */
+    'itemData': ProductItemDataDto;
+}
+/**
+ * 
+ * @export
+ * @interface ProductUpgradableResponseDto
+ */
+export interface ProductUpgradableResponseDto {
+    /**
+     * The status of the response, indicating success or failure.
+     * @type {ResponseStatusEnum}
+     * @memberof ProductUpgradableResponseDto
+     */
+    'status': ResponseStatusEnum;
+    /**
+     * The unique identifier of the product item being checked.
+     * @type {string}
+     * @memberof ProductUpgradableResponseDto
+     */
+    'itemId'?: string;
+    /**
+     * Optional data associated with the upgradable check.
+     * @type {object}
+     * @memberof ProductUpgradableResponseDto
+     */
+    'data'?: object;
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof ProductUpgradableResponseDto
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof ProductUpgradableResponseDto
+     */
+    'message': string;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface ProductUpgradeRequestDto
+ */
+export interface ProductUpgradeRequestDto {
+    /**
+     * The client\'s data for the request.
+     * @type {ClientDataDto}
+     * @memberof ProductUpgradeRequestDto
+     */
+    'clientData': ClientDataDto;
+    /**
+     * The data of the product item to be upgraded.
+     * @type {ProductItemDataDto}
+     * @memberof ProductUpgradeRequestDto
+     */
+    'itemData': ProductItemDataDto;
+    /**
+     * The data of the product item before the upgrade.
+     * @type {ProductItemDataDto}
+     * @memberof ProductUpgradeRequestDto
+     */
+    'previousItemData'?: ProductItemDataDto;
+}
+/**
+ * 
+ * @export
+ * @interface ProductUpgradeResponseDto
+ */
+export interface ProductUpgradeResponseDto {
+    /**
+     * The status of the response, indicating the outcome of the upgrade.
+     * @type {ResponseStatusEnum}
+     * @memberof ProductUpgradeResponseDto
+     */
+    'status': ResponseStatusEnum;
+    /**
+     * The unique identifier of the product item that was upgraded.
+     * @type {string}
+     * @memberof ProductUpgradeResponseDto
+     */
+    'itemId'?: string;
+    /**
+     * The outbox action identifier, echoed verbatim from the X-Idempotency-Key header sent by the core, used for correlation and anti-replay.
+     * @type {string}
+     * @memberof ProductUpgradeResponseDto
+     */
+    'outboxId': string;
+    /**
+     * Optional data associated with the upgrade response.
+     * @type {object}
+     * @memberof ProductUpgradeResponseDto
+     */
+    'data'?: object;
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof ProductUpgradeResponseDto
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof ProductUpgradeResponseDto
+     */
+    'message': string;
+}
+
+
+/**
+ * 
+ * @export
  * @interface ProductVersionDto
  */
 export interface ProductVersionDto {
@@ -13707,6 +15928,169 @@ export interface ProfileRequestDto {
 /**
  * 
  * @export
+ * @interface ProformaInvoiceRequestDto
+ */
+export interface ProformaInvoiceRequestDto {
+    /**
+     * The core\'s identifier for the document being issued.
+     * @type {string}
+     * @memberof ProformaInvoiceRequestDto
+     */
+    'invoiceId'?: string;
+    /**
+     * Company data.
+     * @type {CompanyDataDto}
+     * @memberof ProformaInvoiceRequestDto
+     */
+    'company': CompanyDataDto;
+    /**
+     * Invoice contact data (without invoiceContactId).
+     * @type {InvoiceContactData}
+     * @memberof ProformaInvoiceRequestDto
+     */
+    'invoiceContact': InvoiceContactData;
+    /**
+     * Currency of the invoice.
+     * @type {CurrencyEnum}
+     * @memberof ProformaInvoiceRequestDto
+     */
+    'currency': CurrencyEnum;
+    /**
+     * Line items included in the invoice.
+     * @type {Array<InvoiceItemDataDto>}
+     * @memberof ProformaInvoiceRequestDto
+     */
+    'items': Array<InvoiceItemDataDto>;
+    /**
+     * List of transactions associated with this invoice.
+     * @type {Array<TransactionData>}
+     * @memberof ProformaInvoiceRequestDto
+     */
+    'transactions': Array<TransactionData>;
+    /**
+     * Document total before VAT: the sum of the items\' netAmount, within 0.01. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note.
+     * @type {number}
+     * @memberof ProformaInvoiceRequestDto
+     */
+    'netTotal': number;
+    /**
+     * Document VAT: the sum of the items\' vatAmount, within 0.01. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note.
+     * @type {number}
+     * @memberof ProformaInvoiceRequestDto
+     */
+    'vatTotal': number;
+    /**
+     * Gross invoice amount: netTotal + vatTotal, within 0.01. Decimal major units (not cents), up to two decimal places, zero or positive also on a credit note.
+     * @type {number}
+     * @memberof ProformaInvoiceRequestDto
+     */
+    'totalAmount': number;
+    /**
+     * Discount amount, already reflected in the items\' netAmount. Decimal major units (not cents), up to two decimal places.
+     * @type {number}
+     * @memberof ProformaInvoiceRequestDto
+     */
+    'discountAmount': number;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface ProformaInvoiceResponseDto
+ */
+export interface ProformaInvoiceResponseDto {
+    /**
+     * The status of the response, indicating the outcome of the issuance.
+     * @type {ResponseStatusEnum}
+     * @memberof ProformaInvoiceResponseDto
+     */
+    'status': ResponseStatusEnum;
+    /**
+     * The outbox action identifier, echoed verbatim from the X-Idempotency-Key header sent by the core, used for correlation and anti-replay.
+     * @type {string}
+     * @memberof ProformaInvoiceResponseDto
+     */
+    'outboxId': string;
+    /**
+     * URL to access the generated invoice document. Optional; when present on success it must be an https URL. Ignored on failure or pending.
+     * @type {string}
+     * @memberof ProformaInvoiceResponseDto
+     */
+    'invoiceUrl'?: string;
+    /**
+     * Invoice number assigned by the integration. Required when status is success; absent on failure or pending.
+     * @type {string}
+     * @memberof ProformaInvoiceResponseDto
+     */
+    'invoiceNumber'?: string;
+    /**
+     * Unique identifier for the invoice in the integration system. Required when status is success; absent on failure or pending.
+     * @type {string}
+     * @memberof ProformaInvoiceResponseDto
+     */
+    'invoiceId'?: string;
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof ProformaInvoiceResponseDto
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof ProformaInvoiceResponseDto
+     */
+    'message': string;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface ProxyActionTaskDto
+ */
+export interface ProxyActionTaskDto {
+    /**
+     * The core\'s outbox row this task delivers.
+     * @type {string}
+     * @memberof ProxyActionTaskDto
+     */
+    'outboxId': string;
+    /**
+     * Absolute URL the proxy calls, action included.
+     * @type {string}
+     * @memberof ProxyActionTaskDto
+     */
+    'integrationUrl': string;
+    /**
+     * Bearer for the onward call to the integration.
+     * @type {string}
+     * @memberof ProxyActionTaskDto
+     */
+    'integrationToken': string;
+    /**
+     * The core\'s proxy hook for this action.
+     * @type {string}
+     * @memberof ProxyActionTaskDto
+     */
+    'hookUrl': string;
+    /**
+     * Topic for a task that exhausted its retries.
+     * @type {string}
+     * @memberof ProxyActionTaskDto
+     */
+    'deadLetterQueue': string;
+    /**
+     * The integration request, forwarded untouched.
+     * @type {object}
+     * @memberof ProxyActionTaskDto
+     */
+    'payload': object;
+}
+/**
+ * 
+ * @export
  * @interface ProxyServiceDataDto
  */
 export interface ProxyServiceDataDto {
@@ -13720,28 +16104,232 @@ export interface ProxyServiceDataDto {
 /**
  * 
  * @export
+ * @interface PublicIntegrationInfoDto
+ */
+export interface PublicIntegrationInfoDto {
+    /**
+     * The title of the integration.
+     * @type {string}
+     * @memberof PublicIntegrationInfoDto
+     */
+    'title': string;
+    /**
+     * The logo URL of the integration.
+     * @type {string}
+     * @memberof PublicIntegrationInfoDto
+     */
+    'logo'?: string;
+    /**
+     * The description of the integration.
+     * @type {string}
+     * @memberof PublicIntegrationInfoDto
+     */
+    'description'?: string;
+    /**
+     * Supported languages for the integration.
+     * @type {Array<string>}
+     * @memberof PublicIntegrationInfoDto
+     */
+    'supportedLanguages'?: Array<string>;
+    /**
+     * Roles required for the integration.
+     * @type {Array<RolesEnum>}
+     * @memberof PublicIntegrationInfoDto
+     */
+    'requiredRoles'?: Array<RolesEnum>;
+    /**
+     * 
+     * @type {NotificationMessageTypeEnum}
+     * @memberof PublicIntegrationInfoDto
+     */
+    'notificationType'?: NotificationMessageTypeEnum;
+}
+
+
+/**
+ * 
+ * @export
  * @interface PushPayloadDto
  */
 export interface PushPayloadDto {
     /**
      * The title of the push message
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof PushPayloadDto
      */
-    'title': Array<MultilangTextDto>;
+    'title': Array<object>;
     /**
      * The subtitle of the push message
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof PushPayloadDto
      */
-    'subtitle'?: Array<MultilangTextDto>;
+    'subtitle'?: Array<object>;
     /**
      * The content of the push message
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof PushPayloadDto
      */
-    'body': Array<MultilangTextDto>;
+    'body': Array<object>;
 }
+/**
+ * 
+ * @export
+ * @interface PushReceiverDto
+ */
+export interface PushReceiverDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof PushReceiverDto
+     */
+    'userId': string;
+    /**
+     * 
+     * @type {Array<any>}
+     * @memberof PushReceiverDto
+     */
+    'deviceTokens': Array<any>;
+}
+/**
+ * 
+ * @export
+ * @interface PushSenderDto
+ */
+export interface PushSenderDto {
+    /**
+     * Unique identifier of the message.
+     * @type {string}
+     * @memberof PushSenderDto
+     */
+    'messageId': string;
+    /**
+     * The user ID that will receive the push notification.
+     * @type {string}
+     * @memberof PushSenderDto
+     */
+    'userId': string;
+    /**
+     * The title of the push notification.
+     * @type {string}
+     * @memberof PushSenderDto
+     */
+    'title': string;
+    /**
+     * The content of the push notification.
+     * @type {string}
+     * @memberof PushSenderDto
+     */
+    'message': string;
+    /**
+     * The subtitle of the push notification.
+     * @type {string}
+     * @memberof PushSenderDto
+     */
+    'subtitle'?: string;
+}
+/**
+ * @type Receiver
+ * Recipient details (type depends on integration: email, push, or SMS). `__type` picks the variant.
+ * @export
+ */
+export type Receiver = ReceiverOneOf | ReceiverOneOf1 | ReceiverOneOf2;
+
+/**
+ * 
+ * @export
+ * @interface ReceiverOneOf
+ */
+export interface ReceiverOneOf {
+    /**
+     * The main email address.
+     * @type {any}
+     * @memberof ReceiverOneOf
+     */
+    'to': any;
+    /**
+     * List of email addresses for carbon copy.
+     * @type {any}
+     * @memberof ReceiverOneOf
+     */
+    'cc'?: any;
+    /**
+     * List of email addresses for blind carbon copy.
+     * @type {any}
+     * @memberof ReceiverOneOf
+     */
+    'bcc'?: any;
+    /**
+     * 
+     * @type {string}
+     * @memberof ReceiverOneOf
+     */
+    '__type': ReceiverOneOfTypeEnum;
+}
+
+export const ReceiverOneOfTypeEnum = {
+    email: 'email'
+} as const;
+
+export type ReceiverOneOfTypeEnum = typeof ReceiverOneOfTypeEnum[keyof typeof ReceiverOneOfTypeEnum];
+
+/**
+ * 
+ * @export
+ * @interface ReceiverOneOf1
+ */
+export interface ReceiverOneOf1 {
+    /**
+     * 
+     * @type {any}
+     * @memberof ReceiverOneOf1
+     */
+    'userId': any;
+    /**
+     * 
+     * @type {any}
+     * @memberof ReceiverOneOf1
+     */
+    'deviceTokens': any;
+    /**
+     * 
+     * @type {string}
+     * @memberof ReceiverOneOf1
+     */
+    '__type': ReceiverOneOf1TypeEnum;
+}
+
+export const ReceiverOneOf1TypeEnum = {
+    push: 'push'
+} as const;
+
+export type ReceiverOneOf1TypeEnum = typeof ReceiverOneOf1TypeEnum[keyof typeof ReceiverOneOf1TypeEnum];
+
+/**
+ * 
+ * @export
+ * @interface ReceiverOneOf2
+ */
+export interface ReceiverOneOf2 {
+    /**
+     * List of recipient phone numbers.
+     * @type {any}
+     * @memberof ReceiverOneOf2
+     */
+    'receiverPhones': any;
+    /**
+     * 
+     * @type {string}
+     * @memberof ReceiverOneOf2
+     */
+    '__type': ReceiverOneOf2TypeEnum;
+}
+
+export const ReceiverOneOf2TypeEnum = {
+    sms: 'sms'
+} as const;
+
+export type ReceiverOneOf2TypeEnum = typeof ReceiverOneOf2TypeEnum[keyof typeof ReceiverOneOf2TypeEnum];
+
 /**
  * 
  * @export
@@ -13882,6 +16470,21 @@ export interface RequestLogoUpload200Response {
  * @enum {string}
  */
 
+export const ResponseStatusEnum = {
+    success: 'success',
+    failure: 'failure',
+    pending: 'pending'
+} as const;
+
+export type ResponseStatusEnum = typeof ResponseStatusEnum[keyof typeof ResponseStatusEnum];
+
+
+/**
+ * A list of roles that the user has explicitly granted access to this integration.
+ * @export
+ * @enum {string}
+ */
+
 export const RolesEnum = {
     FULL_ACCESS: 'FULL_ACCESS',
     ORDER_READ: 'ORDER_READ',
@@ -14014,7 +16617,7 @@ export interface SelectFieldDto {
      */
     'options': Array<FieldOptionDto>;
     /**
-     * 
+     * Selected option.
      * @type {FieldOptionDto}
      * @memberof SelectFieldDto
      */
@@ -14027,10 +16630,10 @@ export interface SelectFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof SelectFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -14057,10 +16660,10 @@ export interface SelectFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof SelectFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -14107,6 +16710,139 @@ export interface SelectedNotificationIntegrationsDto {
     'pushNotification'?: string;
 }
 /**
+ * @type Sender
+ * Sender details (type depends on integration: email, push, or SMS). `__type` picks the variant.
+ * @export
+ */
+export type Sender = SenderOneOf | SenderOneOf1 | SenderOneOf2;
+
+/**
+ * 
+ * @export
+ * @interface SenderOneOf
+ */
+export interface SenderOneOf {
+    /**
+     * The full name of the sender.
+     * @type {any}
+     * @memberof SenderOneOf
+     */
+    'fullName': any;
+    /**
+     * The email subject.
+     * @type {any}
+     * @memberof SenderOneOf
+     */
+    'subject': any;
+    /**
+     * The message content.
+     * @type {any}
+     * @memberof SenderOneOf
+     */
+    'message': any;
+    /**
+     * File attachments.
+     * @type {any}
+     * @memberof SenderOneOf
+     */
+    'attachments'?: any;
+    /**
+     * 
+     * @type {string}
+     * @memberof SenderOneOf
+     */
+    '__type': SenderOneOfTypeEnum;
+}
+
+export const SenderOneOfTypeEnum = {
+    email: 'email'
+} as const;
+
+export type SenderOneOfTypeEnum = typeof SenderOneOfTypeEnum[keyof typeof SenderOneOfTypeEnum];
+
+/**
+ * 
+ * @export
+ * @interface SenderOneOf1
+ */
+export interface SenderOneOf1 {
+    /**
+     * Unique identifier of the message.
+     * @type {any}
+     * @memberof SenderOneOf1
+     */
+    'messageId': any;
+    /**
+     * The user ID that will receive the push notification.
+     * @type {any}
+     * @memberof SenderOneOf1
+     */
+    'userId': any;
+    /**
+     * The title of the push notification.
+     * @type {any}
+     * @memberof SenderOneOf1
+     */
+    'title': any;
+    /**
+     * The content of the push notification.
+     * @type {any}
+     * @memberof SenderOneOf1
+     */
+    'message': any;
+    /**
+     * The subtitle of the push notification.
+     * @type {any}
+     * @memberof SenderOneOf1
+     */
+    'subtitle'?: any;
+    /**
+     * 
+     * @type {string}
+     * @memberof SenderOneOf1
+     */
+    '__type': SenderOneOf1TypeEnum;
+}
+
+export const SenderOneOf1TypeEnum = {
+    push: 'push'
+} as const;
+
+export type SenderOneOf1TypeEnum = typeof SenderOneOf1TypeEnum[keyof typeof SenderOneOf1TypeEnum];
+
+/**
+ * 
+ * @export
+ * @interface SenderOneOf2
+ */
+export interface SenderOneOf2 {
+    /**
+     * Sender\'s phone number.
+     * @type {any}
+     * @memberof SenderOneOf2
+     */
+    'senderPhone': any;
+    /**
+     * The content of the SMS message.
+     * @type {any}
+     * @memberof SenderOneOf2
+     */
+    'message': any;
+    /**
+     * 
+     * @type {string}
+     * @memberof SenderOneOf2
+     */
+    '__type': SenderOneOf2TypeEnum;
+}
+
+export const SenderOneOf2TypeEnum = {
+    sms: 'sms'
+} as const;
+
+export type SenderOneOf2TypeEnum = typeof SenderOneOf2TypeEnum[keyof typeof SenderOneOf2TypeEnum];
+
+/**
  * 
  * @export
  * @interface SetPricePoliciesPrioritiesDto
@@ -14129,58 +16865,33 @@ export type Settings = SettingsWithTabsDto | SettingsWithUrlDto;
 /**
  * 
  * @export
- * @interface SettingsDto
+ * @interface SettingsWithTabsDto
  */
-export interface SettingsDto {
+export interface SettingsWithTabsDto {
     /**
      * Label of the settings page.
      * @type {string}
-     * @memberof SettingsDto
+     * @memberof SettingsWithTabsDto
      */
     'label': string;
     /**
      * Icon of the settings page.
      * @type {string}
-     * @memberof SettingsDto
+     * @memberof SettingsWithTabsDto
      */
     'icon': string;
     /**
      * Description of the settings page.
      * @type {string}
-     * @memberof SettingsDto
+     * @memberof SettingsWithTabsDto
      */
     'description': string;
-}
-/**
- * 
- * @export
- * @interface SettingsWithTabsDto
- */
-export interface SettingsWithTabsDto {
     /**
      * List of tabs for the settings page.
      * @type {Array<TabDto>}
      * @memberof SettingsWithTabsDto
      */
     'tabs': Array<TabDto>;
-    /**
-     * Label of the settings page.
-     * @type {string}
-     * @memberof SettingsWithTabsDto
-     */
-    'label': string;
-    /**
-     * Icon of the settings page.
-     * @type {string}
-     * @memberof SettingsWithTabsDto
-     */
-    'icon': string;
-    /**
-     * Description of the settings page.
-     * @type {string}
-     * @memberof SettingsWithTabsDto
-     */
-    'description': string;
 }
 /**
  * 
@@ -14189,12 +16900,6 @@ export interface SettingsWithTabsDto {
  */
 export interface SettingsWithUrlDto {
     /**
-     * URL to the settings page.
-     * @type {string}
-     * @memberof SettingsWithUrlDto
-     */
-    'url': string;
-    /**
      * Label of the settings page.
      * @type {string}
      * @memberof SettingsWithUrlDto
@@ -14212,7 +16917,55 @@ export interface SettingsWithUrlDto {
      * @memberof SettingsWithUrlDto
      */
     'description': string;
+    /**
+     * URL to the settings page.
+     * @type {string}
+     * @memberof SettingsWithUrlDto
+     */
+    'url': string;
 }
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const SetupStatusEnum = {
+    success: 'success',
+    failure: 'failure',
+    pending: 'pending'
+} as const;
+
+export type SetupStatusEnum = typeof SetupStatusEnum[keyof typeof SetupStatusEnum];
+
+
+/**
+ * 
+ * @export
+ * @interface SetupStatusResponseDto
+ */
+export interface SetupStatusResponseDto {
+    /**
+     * The status of the setup process.
+     * @type {SetupStatusEnum}
+     * @memberof SetupStatusResponseDto
+     */
+    'status': SetupStatusEnum;
+    /**
+     * Response code.
+     * @type {number}
+     * @memberof SetupStatusResponseDto
+     */
+    'code': number;
+    /**
+     * Response message.
+     * @type {string}
+     * @memberof SetupStatusResponseDto
+     */
+    'message': string;
+}
+
+
 /**
  * 
  * @export
@@ -14246,10 +16999,42 @@ export interface SingleResponseDto {
 export interface SmsPayloadDto {
     /**
      * The SMS message content
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof SmsPayloadDto
      */
-    'body': Array<MultilangTextDto>;
+    'body': Array<object>;
+}
+/**
+ * 
+ * @export
+ * @interface SmsReceiverDto
+ */
+export interface SmsReceiverDto {
+    /**
+     * List of recipient phone numbers.
+     * @type {Array<string>}
+     * @memberof SmsReceiverDto
+     */
+    'receiverPhones': Array<string>;
+}
+/**
+ * 
+ * @export
+ * @interface SmsSenderDto
+ */
+export interface SmsSenderDto {
+    /**
+     * Sender\'s phone number.
+     * @type {string}
+     * @memberof SmsSenderDto
+     */
+    'senderPhone': string;
+    /**
+     * The content of the SMS message.
+     * @type {string}
+     * @memberof SmsSenderDto
+     */
+    'message': string;
 }
 /**
  * 
@@ -14278,6 +17063,81 @@ export interface SunriseDataDto {
      */
     'smdFile': string;
 }
+/**
+ * 
+ * @export
+ * @interface TINValidationDetails
+ */
+export interface TINValidationDetails {
+    /**
+     * Name of the company as registered with tax authorities.
+     * @type {string}
+     * @memberof TINValidationDetails
+     */
+    'companyName'?: string;
+    /**
+     * Primary address line.
+     * @type {string}
+     * @memberof TINValidationDetails
+     */
+    'address1': string;
+    /**
+     * Secondary address line.
+     * @type {string}
+     * @memberof TINValidationDetails
+     */
+    'address2'?: string;
+    /**
+     * Tertiary address line.
+     * @type {string}
+     * @memberof TINValidationDetails
+     */
+    'address3'?: string;
+    /**
+     * Postal code.
+     * @type {string}
+     * @memberof TINValidationDetails
+     */
+    'postcode': string;
+    /**
+     * City name.
+     * @type {string}
+     * @memberof TINValidationDetails
+     */
+    'city': string;
+    /**
+     * Country code.
+     * @type {CountryEnum}
+     * @memberof TINValidationDetails
+     */
+    'country': CountryEnum;
+    /**
+     * State or province.
+     * @type {string}
+     * @memberof TINValidationDetails
+     */
+    'state'?: string;
+    /**
+     * Tax Identification Number.
+     * @type {string}
+     * @memberof TINValidationDetails
+     */
+    'tin'?: string;
+    /**
+     * Tax office name or identifier.
+     * @type {string}
+     * @memberof TINValidationDetails
+     */
+    'taxOffice'?: string;
+    /**
+     * List of registered professions or business activities.
+     * @type {Array<string>}
+     * @memberof TINValidationDetails
+     */
+    'profession'?: Array<string>;
+}
+
+
 /**
  * 
  * @export
@@ -14416,6 +17276,57 @@ export interface TagUpdateRequestDto {
      */
     'color'?: string;
 }
+/**
+ * 
+ * @export
+ * @interface TaxDetailsRequestDto
+ */
+export interface TaxDetailsRequestDto {
+    /**
+     * Country of the seller: the company\'s country, verified by KYC. Always one of the integration\'s supportedCountries.
+     * @type {CountryEnum}
+     * @memberof TaxDetailsRequestDto
+     */
+    'sellerCountry': CountryEnum;
+    /**
+     * Country of the buyer, from the client\'s invoice contact.
+     * @type {CountryEnum}
+     * @memberof TaxDetailsRequestDto
+     */
+    'buyerCountry': CountryEnum;
+    /**
+     * VAT number / TIN of the buyer. Absent when the buyer has none.
+     * @type {string}
+     * @memberof TaxDetailsRequestDto
+     */
+    'buyerVatNumber'?: string;
+    /**
+     * Postal code of the buyer. Some countries have regions with special VAT rules that only the postal code reveals.
+     * @type {string}
+     * @memberof TaxDetailsRequestDto
+     */
+    'buyerPostalCode'?: string;
+    /**
+     * State or province of the buyer.
+     * @type {string}
+     * @memberof TaxDetailsRequestDto
+     */
+    'buyerState'?: string;
+    /**
+     * Whether the buyer\'s invoice contact is a business (B2B) rather than a consumer (B2C).
+     * @type {boolean}
+     * @memberof TaxDetailsRequestDto
+     */
+    'isBusinessContact': boolean;
+    /**
+     * Country that issued the payment card, as reported by the payment provider. A second piece of evidence of the buyer\'s location for OSS.
+     * @type {CountryEnum}
+     * @memberof TaxDetailsRequestDto
+     */
+    'paymentCountry'?: CountryEnum;
+}
+
+
 /**
  * The category of the template.
  * @export
@@ -14634,10 +17545,10 @@ export interface TextFieldDto {
     'regexValidation'?: string;
     /**
      * Localized error message shown when regex validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof TextFieldDto
      */
-    'regexValidationErrorMessage'?: Array<MultilangTextDto>;
+    'regexValidationErrorMessage'?: Array<object>;
     /**
      * Unique identifier for the field.
      * @type {string}
@@ -14646,10 +17557,10 @@ export interface TextFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof TextFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -14676,10 +17587,10 @@ export interface TextFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof TextFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -14738,10 +17649,10 @@ export interface TextareaFieldDto {
     'regexValidation'?: string;
     /**
      * Localized error message shown when regex validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof TextareaFieldDto
      */
-    'regexValidationErrorMessage'?: Array<MultilangTextDto>;
+    'regexValidationErrorMessage'?: Array<object>;
     /**
      * Unique identifier for the field.
      * @type {string}
@@ -14750,10 +17661,10 @@ export interface TextareaFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof TextareaFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -14780,10 +17691,10 @@ export interface TextareaFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof TextareaFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -15345,6 +18256,56 @@ export interface TransactionClientResponseDto {
 /**
  * 
  * @export
+ * @interface TransactionData
+ */
+export interface TransactionData {
+    /**
+     * Unique identifier for the transaction.
+     * @type {string}
+     * @memberof TransactionData
+     */
+    'transactionId': string;
+    /**
+     * Transaction amount.
+     * @type {number}
+     * @memberof TransactionData
+     */
+    'amount': number;
+    /**
+     * Payment method used for the transaction.
+     * @type {string}
+     * @memberof TransactionData
+     */
+    'paymentMethod': string;
+    /**
+     * Transaction date.
+     * @type {string}
+     * @memberof TransactionData
+     */
+    'date': string;
+}
+/**
+ * 
+ * @export
+ * @interface TransactionInfoClientDto
+ */
+export interface TransactionInfoClientDto {
+    /**
+     * The unique identifier of the transaction used to pay the order.
+     * @type {string}
+     * @memberof TransactionInfoClientDto
+     */
+    'transaction': string;
+    /**
+     * The total amount of the transaction, in the order currency.
+     * @type {number}
+     * @memberof TransactionInfoClientDto
+     */
+    'amount': number;
+}
+/**
+ * 
+ * @export
  * @interface TransactionInfoDto
  */
 export interface TransactionInfoDto {
@@ -15825,6 +18786,31 @@ export interface UpdateCompanyCurrencyRequest {
 /**
  * 
  * @export
+ * @interface UpdateCompanyIntegrationSettings200Response
+ */
+export interface UpdateCompanyIntegrationSettings200Response {
+    /**
+     * The HTTP status code indicating the result of the operation.
+     * @type {any}
+     * @memberof UpdateCompanyIntegrationSettings200Response
+     */
+    'code': any;
+    /**
+     * A human-readable message providing more details about the response.
+     * @type {any}
+     * @memberof UpdateCompanyIntegrationSettings200Response
+     */
+    'message': any;
+    /**
+     * 
+     * @type {CompanyIntegrationStatusResponseDto}
+     * @memberof UpdateCompanyIntegrationSettings200Response
+     */
+    'data': CompanyIntegrationStatusResponseDto;
+}
+/**
+ * 
+ * @export
  * @interface UpdateCompanyPaymentMethodsRequest
  */
 export interface UpdateCompanyPaymentMethodsRequest {
@@ -15926,6 +18912,19 @@ export interface UpdateDefaultNotificationIntegrationsDto {
 /**
  * 
  * @export
+ * @interface UpdateIntegrationInfoRequestDto
+ */
+export interface UpdateIntegrationInfoRequestDto {
+    /**
+     * 
+     * @type {IntegrationInfo}
+     * @memberof UpdateIntegrationInfoRequestDto
+     */
+    'info': IntegrationInfo;
+}
+/**
+ * 
+ * @export
  * @interface UpdateUserCommentsRequest
  */
 export interface UpdateUserCommentsRequest {
@@ -16001,10 +19000,10 @@ export interface UrlFieldDto {
     'id': string;
     /**
      * Multilingual label for the field.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof UrlFieldDto
      */
-    'label': Array<MultilangTextDto>;
+    'label': Array<object>;
     /**
      * Whether the field is required.
      * @type {boolean}
@@ -16031,10 +19030,10 @@ export interface UrlFieldDto {
     'triggersRemoteValidation'?: boolean;
     /**
      * Localized error message shown when remote validation fails.
-     * @type {Array<MultilangTextDto>}
+     * @type {Array<object>}
      * @memberof UrlFieldDto
      */
-    'remoteValidationErrorMessage'?: Array<MultilangTextDto>;
+    'remoteValidationErrorMessage'?: Array<object>;
     /**
      * Whether the item attribute is upgradable by the user.
      * @type {boolean}
@@ -16073,6 +19072,27 @@ export interface UsAdditionalDataDto {
      * @memberof UsAdditionalDataDto
      */
     'category': UsCategoryEnum;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface UsAdditionalDataUpdateDto
+ */
+export interface UsAdditionalDataUpdateDto {
+    /**
+     * 
+     * @type {UsAppPurposeEnum}
+     * @memberof UsAdditionalDataUpdateDto
+     */
+    'appPurpose'?: UsAppPurposeEnum;
+    /**
+     * 
+     * @type {UsCategoryEnum}
+     * @memberof UsAdditionalDataUpdateDto
+     */
+    'category'?: UsCategoryEnum;
 }
 
 
@@ -16161,12 +19181,6 @@ export interface UserClientResponseDto {
      */
     'lockedPayments'?: boolean;
     /**
-     * Indicates if a user is banned.
-     * @type {boolean}
-     * @memberof UserClientResponseDto
-     */
-    'banned'?: boolean;
-    /**
      * 
      * @type {InvoiceIntervalEnum}
      * @memberof UserClientResponseDto
@@ -16245,41 +19259,11 @@ export interface UserClientResponseDto {
      */
     'defaultLanguage'?: LanguageEnum;
     /**
-     * 
-     * @type {GroupRoleRef}
-     * @memberof UserClientResponseDto
-     */
-    'groupRole'?: GroupRoleRef;
-    /**
      * List of company IDs owned by the user.
      * @type {Array<string>}
      * @memberof UserClientResponseDto
      */
     'ownedCompanies'?: Array<string>;
-    /**
-     * 
-     * @type {InvoiceContactRef}
-     * @memberof UserClientResponseDto
-     */
-    'ownInvoiceContact'?: InvoiceContactRef;
-    /**
-     * An array of payment subscriptions associated with the user.
-     * @type {Array<PaymentSubscriptionResponseDto>}
-     * @memberof UserClientResponseDto
-     */
-    'paymentSubscriptions'?: Array<PaymentSubscriptionResponseDto>;
-    /**
-     * 
-     * @type {PricePolicyRef}
-     * @memberof UserClientResponseDto
-     */
-    'pricePolicy'?: PricePolicyRef;
-    /**
-     * 
-     * @type {PricePolicyRef}
-     * @memberof UserClientResponseDto
-     */
-    'minimumPricePolicy'?: PricePolicyRef;
     /**
      * The date the user was created.
      * @type {string}
@@ -16298,6 +19282,12 @@ export interface UserClientResponseDto {
      * @memberof UserClientResponseDto
      */
     'company': CompanyClientRef;
+    /**
+     * 
+     * @type {InvoiceContactClientRef}
+     * @memberof UserClientResponseDto
+     */
+    'ownInvoiceContact'?: InvoiceContactClientRef;
 }
 
 
@@ -16505,30 +19495,28 @@ export interface ValidateTIN200Response {
     'data': object;
 }
 /**
- * 
- * @export
- * @interface ValidationResultsRequestDto
- */
-export interface ValidationResultsRequestDto {
-    /**
-     * The integration whose URL validation job finished.
-     * @type {string}
-     * @memberof ValidationResultsRequestDto
-     */
-    'integrationId': string;
-    /**
-     * The validation errors found. An empty array means the integration is validated.
-     * @type {Array<string>}
-     * @memberof ValidationResultsRequestDto
-     */
-    'errors': Array<string>;
-}
-/**
- * @type Value
  * ISO 8601 date or date-time string.
  * @export
+ * @interface Value
  */
-export type Value = string;
+export interface Value {
+}
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const VatTreatmentEnum = {
+    domestic: 'domestic',
+    reverse_charge: 'reverse_charge',
+    oss: 'oss',
+    outside_scope: 'outside_scope',
+    exempt: 'exempt'
+} as const;
+
+export type VatTreatmentEnum = typeof VatTreatmentEnum[keyof typeof VatTreatmentEnum];
+
 
 /**
  * 
@@ -18184,7 +21172,7 @@ export const ClientItemsApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * Postpone a specific item for a client by its unique ID. Validates that the item exists, belongs to the authenticated user, is within 10 days of expiration, and can be postponed. Returns a boolean indicating success.
+         * Postpone a specific item for a client by its unique ID, together with its bundled items. Validates that the item exists, belongs to the authenticated user, is within 10 days after expiration, and can be postponed: the item and its bundled items must be active, suspended or expired, while canceled or deleted bundled items are skipped. Returns 409 when the item or a bundled item changed after these checks and is no longer postponable, e.g. a concurrent postpone already went through. Returns a boolean indicating success.
          * @summary Item Client Postpone
          * @param {string} id A unique identifier for the item. Use this parameter to specify which item to postpone.
          * @param {*} [options] Override http request option.
@@ -18368,7 +21356,7 @@ export const ClientItemsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Postpone a specific item for a client by its unique ID. Validates that the item exists, belongs to the authenticated user, is within 10 days of expiration, and can be postponed. Returns a boolean indicating success.
+         * Postpone a specific item for a client by its unique ID, together with its bundled items. Validates that the item exists, belongs to the authenticated user, is within 10 days after expiration, and can be postponed: the item and its bundled items must be active, suspended or expired, while canceled or deleted bundled items are skipped. Returns 409 when the item or a bundled item changed after these checks and is no longer postponable, e.g. a concurrent postpone already went through. Returns a boolean indicating success.
          * @summary Item Client Postpone
          * @param {string} id A unique identifier for the item. Use this parameter to specify which item to postpone.
          * @param {*} [options] Override http request option.
@@ -18460,7 +21448,7 @@ export const ClientItemsApiFactory = function (configuration?: Configuration, ba
             return localVarFp.itemClientCancel(id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Postpone a specific item for a client by its unique ID. Validates that the item exists, belongs to the authenticated user, is within 10 days of expiration, and can be postponed. Returns a boolean indicating success.
+         * Postpone a specific item for a client by its unique ID, together with its bundled items. Validates that the item exists, belongs to the authenticated user, is within 10 days after expiration, and can be postponed: the item and its bundled items must be active, suspended or expired, while canceled or deleted bundled items are skipped. Returns 409 when the item or a bundled item changed after these checks and is no longer postponable, e.g. a concurrent postpone already went through. Returns a boolean indicating success.
          * @summary Item Client Postpone
          * @param {string} id A unique identifier for the item. Use this parameter to specify which item to postpone.
          * @param {*} [options] Override http request option.
@@ -18551,7 +21539,7 @@ export class ClientItemsApi extends BaseAPI {
     }
 
     /**
-     * Postpone a specific item for a client by its unique ID. Validates that the item exists, belongs to the authenticated user, is within 10 days of expiration, and can be postponed. Returns a boolean indicating success.
+     * Postpone a specific item for a client by its unique ID, together with its bundled items. Validates that the item exists, belongs to the authenticated user, is within 10 days after expiration, and can be postponed: the item and its bundled items must be active, suspended or expired, while canceled or deleted bundled items are skipped. Returns 409 when the item or a bundled item changed after these checks and is no longer postponable, e.g. a concurrent postpone already went through. Returns a boolean indicating success.
      * @summary Item Client Postpone
      * @param {string} id A unique identifier for the item. Use this parameter to specify which item to postpone.
      * @param {*} [options] Override http request option.
@@ -19011,17 +21999,18 @@ export const ClientUsersApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * 
+         * Delete the authenticated client\'s own user. Not implemented yet — always returns 501.
+         * @summary Delete own user
          * @param {string} id 
          * @param {string} companyId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        clientUserControllerDeleteUser: async (id: string, companyId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        deleteClientUser: async (id: string, companyId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
-            assertParamExists('clientUserControllerDeleteUser', 'id', id)
+            assertParamExists('deleteClientUser', 'id', id)
             // verify required parameter 'companyId' is not null or undefined
-            assertParamExists('clientUserControllerDeleteUser', 'companyId', companyId)
+            assertParamExists('deleteClientUser', 'companyId', companyId)
             const localVarPath = `/client/users/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -19412,16 +22401,17 @@ export const ClientUsersApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * Delete the authenticated client\'s own user. Not implemented yet — always returns 501.
+         * @summary Delete own user
          * @param {string} id 
          * @param {string} companyId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async clientUserControllerDeleteUser(id: string, companyId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.clientUserControllerDeleteUser(id, companyId, options);
+        async deleteClientUser(id: string, companyId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteClientUser(id, companyId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ClientUsersApi.clientUserControllerDeleteUser']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['ClientUsersApi.deleteClientUser']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -19557,14 +22547,15 @@ export const ClientUsersApiFactory = function (configuration?: Configuration, ba
             return localVarFp.addClientAdditionalNotificationEmail(newEmail, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * Delete the authenticated client\'s own user. Not implemented yet — always returns 501.
+         * @summary Delete own user
          * @param {string} id 
          * @param {string} companyId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        clientUserControllerDeleteUser(id: string, companyId: string, options?: any): AxiosPromise<void> {
-            return localVarFp.clientUserControllerDeleteUser(id, companyId, options).then((request) => request(axios, basePath));
+        deleteClientUser(id: string, companyId: string, options?: any): AxiosPromise<void> {
+            return localVarFp.deleteClientUser(id, companyId, options).then((request) => request(axios, basePath));
         },
         /**
          * Retrieves the additional notification emails for the authenticated client user.
@@ -19674,15 +22665,16 @@ export class ClientUsersApi extends BaseAPI {
     }
 
     /**
-     * 
+     * Delete the authenticated client\'s own user. Not implemented yet — always returns 501.
+     * @summary Delete own user
      * @param {string} id 
      * @param {string} companyId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ClientUsersApi
      */
-    public clientUserControllerDeleteUser(id: string, companyId: string, options?: RawAxiosRequestConfig) {
-        return ClientUsersApiFp(this.configuration).clientUserControllerDeleteUser(id, companyId, options).then((request) => request(this.axios, this.basePath));
+    public deleteClientUser(id: string, companyId: string, options?: RawAxiosRequestConfig) {
+        return ClientUsersApiFp(this.configuration).deleteClientUser(id, companyId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -20107,6 +23099,51 @@ export const CompaniesApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
+         * Retrieves the settings of an integration installed in a company: where the installation stands, the non-secret setup values in force, the ids of the secret setup attributes that have a value, the last error and when the install was accepted. The entry is returned in any status, `pending` and `failed` included, so the settings screen can show the last error. An install, settings change or uninstall the integration has not answered within 12 hours counts as failed: it is reported as `failed` (an install) or `installed` (a settings change or an uninstall) with a timeout error, and a new install, settings change or uninstall may start. Secret values are never stored, so they are never returned. Answers 404 when the integration is not installed in the company.
+         * @summary Get Company Integration Settings
+         * @param {string} companyId A unique identifier for the company.
+         * @param {string} integrationId A unique identifier for the installed integration whose settings are retrieved.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCompanyIntegrationSettings: async (companyId: string, integrationId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'companyId' is not null or undefined
+            assertParamExists('getCompanyIntegrationSettings', 'companyId', companyId)
+            // verify required parameter 'integrationId' is not null or undefined
+            assertParamExists('getCompanyIntegrationSettings', 'integrationId', integrationId)
+            const localVarPath = `/companies/{integrationId}/integration/settings`
+                .replace(`{${"integrationId"}}`, encodeURIComponent(String(integrationId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication jwt required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (companyId !== undefined) {
+                localVarQueryParameter['companyId'] = companyId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Retrieves public information for a single company by its ID.
          * @summary Get Company Public Info
          * @param {string} companyId A unique identifier for the company.
@@ -20257,21 +23294,21 @@ export const CompaniesApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
-         * Installs an integration for a specified company. Returns a boolean indicating success.
+         * Installs an integration in a company with the roles it is granted and the values of its setup attributes. The integration server is called at once and has 5 seconds to answer: `installed` when it accepted, `failed` with the error when it refused or could not be reached (the install can then be retried), `pending` when it reports later. Secret setup values are sent to the integration and never stored. `acceptedRoles` may hold only roles the integration requires (400 otherwise), and only roles the caller holds unless the caller owns the company, is a super-admin or has `FULL_ACCESS` (403 otherwise). Answers 409 when the integration is not active and validated, is already installed, or an operation on it is still in flight.
          * @summary Install Company Integration
          * @param {string} companyId A unique identifier for the company.
          * @param {string} integrationId A unique identifier for the integration.
-         * @param {InstallCompanyIntegrationRequest} installCompanyIntegrationRequest 
+         * @param {CompanyIntegrationInstallRequestDto} companyIntegrationInstallRequestDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        installCompanyIntegration: async (companyId: string, integrationId: string, installCompanyIntegrationRequest: InstallCompanyIntegrationRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        installCompanyIntegration: async (companyId: string, integrationId: string, companyIntegrationInstallRequestDto: CompanyIntegrationInstallRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'companyId' is not null or undefined
             assertParamExists('installCompanyIntegration', 'companyId', companyId)
             // verify required parameter 'integrationId' is not null or undefined
             assertParamExists('installCompanyIntegration', 'integrationId', integrationId)
-            // verify required parameter 'installCompanyIntegrationRequest' is not null or undefined
-            assertParamExists('installCompanyIntegration', 'installCompanyIntegrationRequest', installCompanyIntegrationRequest)
+            // verify required parameter 'companyIntegrationInstallRequestDto' is not null or undefined
+            assertParamExists('installCompanyIntegration', 'companyIntegrationInstallRequestDto', companyIntegrationInstallRequestDto)
             const localVarPath = `/companies/{integrationId}/integration/install`
                 .replace(`{${"integrationId"}}`, encodeURIComponent(String(integrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -20300,7 +23337,7 @@ export const CompaniesApiAxiosParamCreator = function (configuration?: Configura
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(installCompanyIntegrationRequest, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(companyIntegrationInstallRequestDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -20526,7 +23563,7 @@ export const CompaniesApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
-         * Uninstalls an integration from a specified company. Returns a boolean indicating success.
+         * Uninstalls an integration from a company. An integration whose install failed is removed at once. An integration whose settings change is still awaited can be uninstalled: the change is abandoned and its late report ignored. Otherwise the integration server is called and has 5 seconds to answer: `uninstalled` when it accepted, `uninstalling` when it reports later; the integration loses its access as soon as the uninstall starts. When it refuses or cannot be reached the integration stays installed and the answer is 400. Refused while the integration has active items or reserved transactions, and with 409 while an install or another uninstall is in flight or while it is the company\'s selected email notification or invoice integration. A successful uninstall clears the company\'s sms and push notification selections that point at the integration.
          * @summary Uninstall Company Integration
          * @param {string} companyId A unique identifier for the company.
          * @param {string} integrationId A unique identifier for the integration.
@@ -20652,6 +23689,57 @@ export const CompaniesApiAxiosParamCreator = function (configuration?: Configura
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(updateCompanyCurrencyRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Changes setup values of an installed integration. Send only the attributes that change: a missing attribute keeps its value, `null` clears an optional one, and a secret is sent only when it is replaced. The integration server is called at once and has 5 seconds to answer; the settings in force stay active until it accepts. The status is `installed` when it accepted, `installed` with an `error` when it refused (the old settings stay), `updating` when it reports later. Answers 409 when the integration is not active and validated, is not installed, or an operation on it is still in flight.
+         * @summary Update Company Integration Settings
+         * @param {string} companyId A unique identifier for the company.
+         * @param {string} integrationId A unique identifier for the integration.
+         * @param {CompanyIntegrationSettingsRequestDto} companyIntegrationSettingsRequestDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateCompanyIntegrationSettings: async (companyId: string, integrationId: string, companyIntegrationSettingsRequestDto: CompanyIntegrationSettingsRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'companyId' is not null or undefined
+            assertParamExists('updateCompanyIntegrationSettings', 'companyId', companyId)
+            // verify required parameter 'integrationId' is not null or undefined
+            assertParamExists('updateCompanyIntegrationSettings', 'integrationId', integrationId)
+            // verify required parameter 'companyIntegrationSettingsRequestDto' is not null or undefined
+            assertParamExists('updateCompanyIntegrationSettings', 'companyIntegrationSettingsRequestDto', companyIntegrationSettingsRequestDto)
+            const localVarPath = `/companies/{integrationId}/integration/settings`
+                .replace(`{${"integrationId"}}`, encodeURIComponent(String(integrationId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication jwt required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (companyId !== undefined) {
+                localVarQueryParameter['companyId'] = companyId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(companyIntegrationSettingsRequestDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -21046,6 +24134,20 @@ export const CompaniesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Retrieves the settings of an integration installed in a company: where the installation stands, the non-secret setup values in force, the ids of the secret setup attributes that have a value, the last error and when the install was accepted. The entry is returned in any status, `pending` and `failed` included, so the settings screen can show the last error. An install, settings change or uninstall the integration has not answered within 12 hours counts as failed: it is reported as `failed` (an install) or `installed` (a settings change or an uninstall) with a timeout error, and a new install, settings change or uninstall may start. Secret values are never stored, so they are never returned. Answers 404 when the integration is not installed in the company.
+         * @summary Get Company Integration Settings
+         * @param {string} companyId A unique identifier for the company.
+         * @param {string} integrationId A unique identifier for the installed integration whose settings are retrieved.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCompanyIntegrationSettings(companyId: string, integrationId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetCompanyIntegrationSettings200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCompanyIntegrationSettings(companyId, integrationId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CompaniesApi.getCompanyIntegrationSettings']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Retrieves public information for a single company by its ID.
          * @summary Get Company Public Info
          * @param {string} companyId A unique identifier for the company.
@@ -21099,16 +24201,16 @@ export const CompaniesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Installs an integration for a specified company. Returns a boolean indicating success.
+         * Installs an integration in a company with the roles it is granted and the values of its setup attributes. The integration server is called at once and has 5 seconds to answer: `installed` when it accepted, `failed` with the error when it refused or could not be reached (the install can then be retried), `pending` when it reports later. Secret setup values are sent to the integration and never stored. `acceptedRoles` may hold only roles the integration requires (400 otherwise), and only roles the caller holds unless the caller owns the company, is a super-admin or has `FULL_ACCESS` (403 otherwise). Answers 409 when the integration is not active and validated, is already installed, or an operation on it is still in flight.
          * @summary Install Company Integration
          * @param {string} companyId A unique identifier for the company.
          * @param {string} integrationId A unique identifier for the integration.
-         * @param {InstallCompanyIntegrationRequest} installCompanyIntegrationRequest 
+         * @param {CompanyIntegrationInstallRequestDto} companyIntegrationInstallRequestDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async installCompanyIntegration(companyId: string, integrationId: string, installCompanyIntegrationRequest: InstallCompanyIntegrationRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeleteCurrency200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.installCompanyIntegration(companyId, integrationId, installCompanyIntegrationRequest, options);
+        async installCompanyIntegration(companyId: string, integrationId: string, companyIntegrationInstallRequestDto: CompanyIntegrationInstallRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateCompanyIntegrationSettings200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.installCompanyIntegration(companyId, integrationId, companyIntegrationInstallRequestDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CompaniesApi.installCompanyIntegration']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -21182,14 +24284,14 @@ export const CompaniesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Uninstalls an integration from a specified company. Returns a boolean indicating success.
+         * Uninstalls an integration from a company. An integration whose install failed is removed at once. An integration whose settings change is still awaited can be uninstalled: the change is abandoned and its late report ignored. Otherwise the integration server is called and has 5 seconds to answer: `uninstalled` when it accepted, `uninstalling` when it reports later; the integration loses its access as soon as the uninstall starts. When it refuses or cannot be reached the integration stays installed and the answer is 400. Refused while the integration has active items or reserved transactions, and with 409 while an install or another uninstall is in flight or while it is the company\'s selected email notification or invoice integration. A successful uninstall clears the company\'s sms and push notification selections that point at the integration.
          * @summary Uninstall Company Integration
          * @param {string} companyId A unique identifier for the company.
          * @param {string} integrationId A unique identifier for the integration.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async uninstallCompanyIntegration(companyId: string, integrationId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeleteCurrency200Response>> {
+        async uninstallCompanyIntegration(companyId: string, integrationId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateCompanyIntegrationSettings200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.uninstallCompanyIntegration(companyId, integrationId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CompaniesApi.uninstallCompanyIntegration']?.[localVarOperationServerIndex]?.url;
@@ -21220,6 +24322,21 @@ export const CompaniesApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.updateCompanyCurrency(companyId, updateCompanyCurrencyRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CompaniesApi.updateCompanyCurrency']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Changes setup values of an installed integration. Send only the attributes that change: a missing attribute keeps its value, `null` clears an optional one, and a secret is sent only when it is replaced. The integration server is called at once and has 5 seconds to answer; the settings in force stay active until it accepts. The status is `installed` when it accepted, `installed` with an `error` when it refused (the old settings stay), `updating` when it reports later. Answers 409 when the integration is not active and validated, is not installed, or an operation on it is still in flight.
+         * @summary Update Company Integration Settings
+         * @param {string} companyId A unique identifier for the company.
+         * @param {string} integrationId A unique identifier for the integration.
+         * @param {CompanyIntegrationSettingsRequestDto} companyIntegrationSettingsRequestDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateCompanyIntegrationSettings(companyId: string, integrationId: string, companyIntegrationSettingsRequestDto: CompanyIntegrationSettingsRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateCompanyIntegrationSettings200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateCompanyIntegrationSettings(companyId, integrationId, companyIntegrationSettingsRequestDto, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CompaniesApi.updateCompanyIntegrationSettings']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -21391,6 +24508,17 @@ export const CompaniesApiFactory = function (configuration?: Configuration, base
             return localVarFp.getCompanyBalance(companyId, options).then((request) => request(axios, basePath));
         },
         /**
+         * Retrieves the settings of an integration installed in a company: where the installation stands, the non-secret setup values in force, the ids of the secret setup attributes that have a value, the last error and when the install was accepted. The entry is returned in any status, `pending` and `failed` included, so the settings screen can show the last error. An install, settings change or uninstall the integration has not answered within 12 hours counts as failed: it is reported as `failed` (an install) or `installed` (a settings change or an uninstall) with a timeout error, and a new install, settings change or uninstall may start. Secret values are never stored, so they are never returned. Answers 404 when the integration is not installed in the company.
+         * @summary Get Company Integration Settings
+         * @param {string} companyId A unique identifier for the company.
+         * @param {string} integrationId A unique identifier for the installed integration whose settings are retrieved.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCompanyIntegrationSettings(companyId: string, integrationId: string, options?: any): AxiosPromise<GetCompanyIntegrationSettings200Response> {
+            return localVarFp.getCompanyIntegrationSettings(companyId, integrationId, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Retrieves public information for a single company by its ID.
          * @summary Get Company Public Info
          * @param {string} companyId A unique identifier for the company.
@@ -21432,16 +24560,16 @@ export const CompaniesApiFactory = function (configuration?: Configuration, base
             return localVarFp.getPaginatedCompanies(perPage, currentPage, options).then((request) => request(axios, basePath));
         },
         /**
-         * Installs an integration for a specified company. Returns a boolean indicating success.
+         * Installs an integration in a company with the roles it is granted and the values of its setup attributes. The integration server is called at once and has 5 seconds to answer: `installed` when it accepted, `failed` with the error when it refused or could not be reached (the install can then be retried), `pending` when it reports later. Secret setup values are sent to the integration and never stored. `acceptedRoles` may hold only roles the integration requires (400 otherwise), and only roles the caller holds unless the caller owns the company, is a super-admin or has `FULL_ACCESS` (403 otherwise). Answers 409 when the integration is not active and validated, is already installed, or an operation on it is still in flight.
          * @summary Install Company Integration
          * @param {string} companyId A unique identifier for the company.
          * @param {string} integrationId A unique identifier for the integration.
-         * @param {InstallCompanyIntegrationRequest} installCompanyIntegrationRequest 
+         * @param {CompanyIntegrationInstallRequestDto} companyIntegrationInstallRequestDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        installCompanyIntegration(companyId: string, integrationId: string, installCompanyIntegrationRequest: InstallCompanyIntegrationRequest, options?: any): AxiosPromise<DeleteCurrency200Response> {
-            return localVarFp.installCompanyIntegration(companyId, integrationId, installCompanyIntegrationRequest, options).then((request) => request(axios, basePath));
+        installCompanyIntegration(companyId: string, integrationId: string, companyIntegrationInstallRequestDto: CompanyIntegrationInstallRequestDto, options?: any): AxiosPromise<UpdateCompanyIntegrationSettings200Response> {
+            return localVarFp.installCompanyIntegration(companyId, integrationId, companyIntegrationInstallRequestDto, options).then((request) => request(axios, basePath));
         },
         /**
          * Locks a company, preventing any modifications. Returns a boolean indicating success. Super-admin only.
@@ -21497,14 +24625,14 @@ export const CompaniesApiFactory = function (configuration?: Configuration, base
             return localVarFp.setCompanyNotificationIntegrations(companyId, selectedNotificationIntegrationsDto, options).then((request) => request(axios, basePath));
         },
         /**
-         * Uninstalls an integration from a specified company. Returns a boolean indicating success.
+         * Uninstalls an integration from a company. An integration whose install failed is removed at once. An integration whose settings change is still awaited can be uninstalled: the change is abandoned and its late report ignored. Otherwise the integration server is called and has 5 seconds to answer: `uninstalled` when it accepted, `uninstalling` when it reports later; the integration loses its access as soon as the uninstall starts. When it refuses or cannot be reached the integration stays installed and the answer is 400. Refused while the integration has active items or reserved transactions, and with 409 while an install or another uninstall is in flight or while it is the company\'s selected email notification or invoice integration. A successful uninstall clears the company\'s sms and push notification selections that point at the integration.
          * @summary Uninstall Company Integration
          * @param {string} companyId A unique identifier for the company.
          * @param {string} integrationId A unique identifier for the integration.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        uninstallCompanyIntegration(companyId: string, integrationId: string, options?: any): AxiosPromise<DeleteCurrency200Response> {
+        uninstallCompanyIntegration(companyId: string, integrationId: string, options?: any): AxiosPromise<UpdateCompanyIntegrationSettings200Response> {
             return localVarFp.uninstallCompanyIntegration(companyId, integrationId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -21527,6 +24655,18 @@ export const CompaniesApiFactory = function (configuration?: Configuration, base
          */
         updateCompanyCurrency(companyId: string, updateCompanyCurrencyRequest: UpdateCompanyCurrencyRequest, options?: any): AxiosPromise<UpdateCompanyProfileSettings200Response> {
             return localVarFp.updateCompanyCurrency(companyId, updateCompanyCurrencyRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Changes setup values of an installed integration. Send only the attributes that change: a missing attribute keeps its value, `null` clears an optional one, and a secret is sent only when it is replaced. The integration server is called at once and has 5 seconds to answer; the settings in force stay active until it accepts. The status is `installed` when it accepted, `installed` with an `error` when it refused (the old settings stay), `updating` when it reports later. Answers 409 when the integration is not active and validated, is not installed, or an operation on it is still in flight.
+         * @summary Update Company Integration Settings
+         * @param {string} companyId A unique identifier for the company.
+         * @param {string} integrationId A unique identifier for the integration.
+         * @param {CompanyIntegrationSettingsRequestDto} companyIntegrationSettingsRequestDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateCompanyIntegrationSettings(companyId: string, integrationId: string, companyIntegrationSettingsRequestDto: CompanyIntegrationSettingsRequestDto, options?: any): AxiosPromise<UpdateCompanyIntegrationSettings200Response> {
+            return localVarFp.updateCompanyIntegrationSettings(companyId, integrationId, companyIntegrationSettingsRequestDto, options).then((request) => request(axios, basePath));
         },
         /**
          * Updates the invoice contact information for a specified company. Returns a boolean indicating success.
@@ -21693,6 +24833,19 @@ export class CompaniesApi extends BaseAPI {
     }
 
     /**
+     * Retrieves the settings of an integration installed in a company: where the installation stands, the non-secret setup values in force, the ids of the secret setup attributes that have a value, the last error and when the install was accepted. The entry is returned in any status, `pending` and `failed` included, so the settings screen can show the last error. An install, settings change or uninstall the integration has not answered within 12 hours counts as failed: it is reported as `failed` (an install) or `installed` (a settings change or an uninstall) with a timeout error, and a new install, settings change or uninstall may start. Secret values are never stored, so they are never returned. Answers 404 when the integration is not installed in the company.
+     * @summary Get Company Integration Settings
+     * @param {string} companyId A unique identifier for the company.
+     * @param {string} integrationId A unique identifier for the installed integration whose settings are retrieved.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CompaniesApi
+     */
+    public getCompanyIntegrationSettings(companyId: string, integrationId: string, options?: RawAxiosRequestConfig) {
+        return CompaniesApiFp(this.configuration).getCompanyIntegrationSettings(companyId, integrationId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Retrieves public information for a single company by its ID.
      * @summary Get Company Public Info
      * @param {string} companyId A unique identifier for the company.
@@ -21742,17 +24895,17 @@ export class CompaniesApi extends BaseAPI {
     }
 
     /**
-     * Installs an integration for a specified company. Returns a boolean indicating success.
+     * Installs an integration in a company with the roles it is granted and the values of its setup attributes. The integration server is called at once and has 5 seconds to answer: `installed` when it accepted, `failed` with the error when it refused or could not be reached (the install can then be retried), `pending` when it reports later. Secret setup values are sent to the integration and never stored. `acceptedRoles` may hold only roles the integration requires (400 otherwise), and only roles the caller holds unless the caller owns the company, is a super-admin or has `FULL_ACCESS` (403 otherwise). Answers 409 when the integration is not active and validated, is already installed, or an operation on it is still in flight.
      * @summary Install Company Integration
      * @param {string} companyId A unique identifier for the company.
      * @param {string} integrationId A unique identifier for the integration.
-     * @param {InstallCompanyIntegrationRequest} installCompanyIntegrationRequest 
+     * @param {CompanyIntegrationInstallRequestDto} companyIntegrationInstallRequestDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof CompaniesApi
      */
-    public installCompanyIntegration(companyId: string, integrationId: string, installCompanyIntegrationRequest: InstallCompanyIntegrationRequest, options?: RawAxiosRequestConfig) {
-        return CompaniesApiFp(this.configuration).installCompanyIntegration(companyId, integrationId, installCompanyIntegrationRequest, options).then((request) => request(this.axios, this.basePath));
+    public installCompanyIntegration(companyId: string, integrationId: string, companyIntegrationInstallRequestDto: CompanyIntegrationInstallRequestDto, options?: RawAxiosRequestConfig) {
+        return CompaniesApiFp(this.configuration).installCompanyIntegration(companyId, integrationId, companyIntegrationInstallRequestDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -21819,7 +24972,7 @@ export class CompaniesApi extends BaseAPI {
     }
 
     /**
-     * Uninstalls an integration from a specified company. Returns a boolean indicating success.
+     * Uninstalls an integration from a company. An integration whose install failed is removed at once. An integration whose settings change is still awaited can be uninstalled: the change is abandoned and its late report ignored. Otherwise the integration server is called and has 5 seconds to answer: `uninstalled` when it accepted, `uninstalling` when it reports later; the integration loses its access as soon as the uninstall starts. When it refuses or cannot be reached the integration stays installed and the answer is 400. Refused while the integration has active items or reserved transactions, and with 409 while an install or another uninstall is in flight or while it is the company\'s selected email notification or invoice integration. A successful uninstall clears the company\'s sms and push notification selections that point at the integration.
      * @summary Uninstall Company Integration
      * @param {string} companyId A unique identifier for the company.
      * @param {string} integrationId A unique identifier for the integration.
@@ -21854,6 +25007,20 @@ export class CompaniesApi extends BaseAPI {
      */
     public updateCompanyCurrency(companyId: string, updateCompanyCurrencyRequest: UpdateCompanyCurrencyRequest, options?: RawAxiosRequestConfig) {
         return CompaniesApiFp(this.configuration).updateCompanyCurrency(companyId, updateCompanyCurrencyRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Changes setup values of an installed integration. Send only the attributes that change: a missing attribute keeps its value, `null` clears an optional one, and a secret is sent only when it is replaced. The integration server is called at once and has 5 seconds to answer; the settings in force stay active until it accepts. The status is `installed` when it accepted, `installed` with an `error` when it refused (the old settings stay), `updating` when it reports later. Answers 409 when the integration is not active and validated, is not installed, or an operation on it is still in flight.
+     * @summary Update Company Integration Settings
+     * @param {string} companyId A unique identifier for the company.
+     * @param {string} integrationId A unique identifier for the integration.
+     * @param {CompanyIntegrationSettingsRequestDto} companyIntegrationSettingsRequestDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CompaniesApi
+     */
+    public updateCompanyIntegrationSettings(companyId: string, integrationId: string, companyIntegrationSettingsRequestDto: CompanyIntegrationSettingsRequestDto, options?: RawAxiosRequestConfig) {
+        return CompaniesApiFp(this.configuration).updateCompanyIntegrationSettings(companyId, integrationId, companyIntegrationSettingsRequestDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -23832,21 +26999,21 @@ export const DomainContactsApiAxiosParamCreator = function (configuration?: Conf
             };
         },
         /**
-         * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'AfnicAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the AFNIC additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'AfnicAdditionalDataUpdateDto\'): omitted fields keep their stored value and `null` clears an optional field. The merged result must be a complete, valid \'AfnicAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update Afnic Additional Data
          * @param {string} id The ID of the domain contact to update additional data for.
          * @param {string} companyId A unique identifier for the company.
-         * @param {AfnicAdditionalDataDto} afnicAdditionalDataDto 
+         * @param {AfnicAdditionalDataUpdateDto} afnicAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateDomainContactAfnicAdditionalData: async (id: string, companyId: string, afnicAdditionalDataDto: AfnicAdditionalDataDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateDomainContactAfnicAdditionalData: async (id: string, companyId: string, afnicAdditionalDataUpdateDto: AfnicAdditionalDataUpdateDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('updateDomainContactAfnicAdditionalData', 'id', id)
             // verify required parameter 'companyId' is not null or undefined
             assertParamExists('updateDomainContactAfnicAdditionalData', 'companyId', companyId)
-            // verify required parameter 'afnicAdditionalDataDto' is not null or undefined
-            assertParamExists('updateDomainContactAfnicAdditionalData', 'afnicAdditionalDataDto', afnicAdditionalDataDto)
+            // verify required parameter 'afnicAdditionalDataUpdateDto' is not null or undefined
+            assertParamExists('updateDomainContactAfnicAdditionalData', 'afnicAdditionalDataUpdateDto', afnicAdditionalDataUpdateDto)
             const localVarPath = `/domain-contacts/{id}/additional/afnic`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -23875,7 +27042,7 @@ export const DomainContactsApiAxiosParamCreator = function (configuration?: Conf
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(afnicAdditionalDataDto, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(afnicAdditionalDataUpdateDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -23934,21 +27101,21 @@ export const DomainContactsApiAxiosParamCreator = function (configuration?: Conf
             };
         },
         /**
-         * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'DeAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the DE additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'DeAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'DeAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update DE Additional Data
          * @param {string} id The ID of the domain contact to update additional data for.
          * @param {string} companyId A unique identifier for the company.
-         * @param {DeAdditionalDataDto} deAdditionalDataDto 
+         * @param {DeAdditionalDataUpdateDto} deAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateDomainContactDeAdditionalData: async (id: string, companyId: string, deAdditionalDataDto: DeAdditionalDataDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateDomainContactDeAdditionalData: async (id: string, companyId: string, deAdditionalDataUpdateDto: DeAdditionalDataUpdateDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('updateDomainContactDeAdditionalData', 'id', id)
             // verify required parameter 'companyId' is not null or undefined
             assertParamExists('updateDomainContactDeAdditionalData', 'companyId', companyId)
-            // verify required parameter 'deAdditionalDataDto' is not null or undefined
-            assertParamExists('updateDomainContactDeAdditionalData', 'deAdditionalDataDto', deAdditionalDataDto)
+            // verify required parameter 'deAdditionalDataUpdateDto' is not null or undefined
+            assertParamExists('updateDomainContactDeAdditionalData', 'deAdditionalDataUpdateDto', deAdditionalDataUpdateDto)
             const localVarPath = `/domain-contacts/{id}/additional/de`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -23977,7 +27144,7 @@ export const DomainContactsApiAxiosParamCreator = function (configuration?: Conf
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(deAdditionalDataDto, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(deAdditionalDataUpdateDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -23985,21 +27152,21 @@ export const DomainContactsApiAxiosParamCreator = function (configuration?: Conf
             };
         },
         /**
-         * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'EsAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the ES additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'EsAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'EsAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update ES Additional Data
          * @param {string} id The ID of the domain contact to update additional data for.
          * @param {string} companyId A unique identifier for the company.
-         * @param {EsAdditionalDataDto} esAdditionalDataDto 
+         * @param {EsAdditionalDataUpdateDto} esAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateDomainContactEsAdditionalData: async (id: string, companyId: string, esAdditionalDataDto: EsAdditionalDataDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateDomainContactEsAdditionalData: async (id: string, companyId: string, esAdditionalDataUpdateDto: EsAdditionalDataUpdateDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('updateDomainContactEsAdditionalData', 'id', id)
             // verify required parameter 'companyId' is not null or undefined
             assertParamExists('updateDomainContactEsAdditionalData', 'companyId', companyId)
-            // verify required parameter 'esAdditionalDataDto' is not null or undefined
-            assertParamExists('updateDomainContactEsAdditionalData', 'esAdditionalDataDto', esAdditionalDataDto)
+            // verify required parameter 'esAdditionalDataUpdateDto' is not null or undefined
+            assertParamExists('updateDomainContactEsAdditionalData', 'esAdditionalDataUpdateDto', esAdditionalDataUpdateDto)
             const localVarPath = `/domain-contacts/{id}/additional/es`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -24028,7 +27195,7 @@ export const DomainContactsApiAxiosParamCreator = function (configuration?: Conf
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(esAdditionalDataDto, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(esAdditionalDataUpdateDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -24087,21 +27254,21 @@ export const DomainContactsApiAxiosParamCreator = function (configuration?: Conf
             };
         },
         /**
-         * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'ItAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the IT additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'ItAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'ItAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update IT Additional Data
          * @param {string} id The ID of the domain contact to update additional data for.
          * @param {string} companyId A unique identifier for the company.
-         * @param {ItAdditionalDataDto} itAdditionalDataDto 
+         * @param {ItAdditionalDataUpdateDto} itAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateDomainContactItAdditionalData: async (id: string, companyId: string, itAdditionalDataDto: ItAdditionalDataDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateDomainContactItAdditionalData: async (id: string, companyId: string, itAdditionalDataUpdateDto: ItAdditionalDataUpdateDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('updateDomainContactItAdditionalData', 'id', id)
             // verify required parameter 'companyId' is not null or undefined
             assertParamExists('updateDomainContactItAdditionalData', 'companyId', companyId)
-            // verify required parameter 'itAdditionalDataDto' is not null or undefined
-            assertParamExists('updateDomainContactItAdditionalData', 'itAdditionalDataDto', itAdditionalDataDto)
+            // verify required parameter 'itAdditionalDataUpdateDto' is not null or undefined
+            assertParamExists('updateDomainContactItAdditionalData', 'itAdditionalDataUpdateDto', itAdditionalDataUpdateDto)
             const localVarPath = `/domain-contacts/{id}/additional/it`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -24130,7 +27297,7 @@ export const DomainContactsApiAxiosParamCreator = function (configuration?: Conf
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(itAdditionalDataDto, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(itAdditionalDataUpdateDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -24342,21 +27509,21 @@ export const DomainContactsApiAxiosParamCreator = function (configuration?: Conf
             };
         },
         /**
-         * Update additional data for a domain contact in the \'US\' category associated with a specific company. Specify the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. Include the updated additional data details in the request body using \'UsAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the US additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'UsAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'UsAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update US Additional Data
          * @param {string} id The ID of the domain contact to update.
          * @param {string} companyId A unique identifier for the company.
-         * @param {UsAdditionalDataDto} usAdditionalDataDto 
+         * @param {UsAdditionalDataUpdateDto} usAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateDomainContactUsAdditionalData: async (id: string, companyId: string, usAdditionalDataDto: UsAdditionalDataDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateDomainContactUsAdditionalData: async (id: string, companyId: string, usAdditionalDataUpdateDto: UsAdditionalDataUpdateDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('updateDomainContactUsAdditionalData', 'id', id)
             // verify required parameter 'companyId' is not null or undefined
             assertParamExists('updateDomainContactUsAdditionalData', 'companyId', companyId)
-            // verify required parameter 'usAdditionalDataDto' is not null or undefined
-            assertParamExists('updateDomainContactUsAdditionalData', 'usAdditionalDataDto', usAdditionalDataDto)
+            // verify required parameter 'usAdditionalDataUpdateDto' is not null or undefined
+            assertParamExists('updateDomainContactUsAdditionalData', 'usAdditionalDataUpdateDto', usAdditionalDataUpdateDto)
             const localVarPath = `/domain-contacts/{id}/additional/us`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -24385,7 +27552,7 @@ export const DomainContactsApiAxiosParamCreator = function (configuration?: Conf
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(usAdditionalDataDto, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(usAdditionalDataUpdateDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -24478,16 +27645,16 @@ export const DomainContactsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'AfnicAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the AFNIC additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'AfnicAdditionalDataUpdateDto\'): omitted fields keep their stored value and `null` clears an optional field. The merged result must be a complete, valid \'AfnicAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update Afnic Additional Data
          * @param {string} id The ID of the domain contact to update additional data for.
          * @param {string} companyId A unique identifier for the company.
-         * @param {AfnicAdditionalDataDto} afnicAdditionalDataDto 
+         * @param {AfnicAdditionalDataUpdateDto} afnicAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateDomainContactAfnicAdditionalData(id: string, companyId: string, afnicAdditionalDataDto: AfnicAdditionalDataDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateDomainContact201Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateDomainContactAfnicAdditionalData(id, companyId, afnicAdditionalDataDto, options);
+        async updateDomainContactAfnicAdditionalData(id: string, companyId: string, afnicAdditionalDataUpdateDto: AfnicAdditionalDataUpdateDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateDomainContact201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateDomainContactAfnicAdditionalData(id, companyId, afnicAdditionalDataUpdateDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DomainContactsApi.updateDomainContactAfnicAdditionalData']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -24508,31 +27675,31 @@ export const DomainContactsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'DeAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the DE additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'DeAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'DeAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update DE Additional Data
          * @param {string} id The ID of the domain contact to update additional data for.
          * @param {string} companyId A unique identifier for the company.
-         * @param {DeAdditionalDataDto} deAdditionalDataDto 
+         * @param {DeAdditionalDataUpdateDto} deAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateDomainContactDeAdditionalData(id: string, companyId: string, deAdditionalDataDto: DeAdditionalDataDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateDomainContact201Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateDomainContactDeAdditionalData(id, companyId, deAdditionalDataDto, options);
+        async updateDomainContactDeAdditionalData(id: string, companyId: string, deAdditionalDataUpdateDto: DeAdditionalDataUpdateDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateDomainContact201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateDomainContactDeAdditionalData(id, companyId, deAdditionalDataUpdateDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DomainContactsApi.updateDomainContactDeAdditionalData']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'EsAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the ES additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'EsAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'EsAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update ES Additional Data
          * @param {string} id The ID of the domain contact to update additional data for.
          * @param {string} companyId A unique identifier for the company.
-         * @param {EsAdditionalDataDto} esAdditionalDataDto 
+         * @param {EsAdditionalDataUpdateDto} esAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateDomainContactEsAdditionalData(id: string, companyId: string, esAdditionalDataDto: EsAdditionalDataDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateDomainContact201Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateDomainContactEsAdditionalData(id, companyId, esAdditionalDataDto, options);
+        async updateDomainContactEsAdditionalData(id: string, companyId: string, esAdditionalDataUpdateDto: EsAdditionalDataUpdateDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateDomainContact201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateDomainContactEsAdditionalData(id, companyId, esAdditionalDataUpdateDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DomainContactsApi.updateDomainContactEsAdditionalData']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -24553,16 +27720,16 @@ export const DomainContactsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'ItAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the IT additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'ItAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'ItAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update IT Additional Data
          * @param {string} id The ID of the domain contact to update additional data for.
          * @param {string} companyId A unique identifier for the company.
-         * @param {ItAdditionalDataDto} itAdditionalDataDto 
+         * @param {ItAdditionalDataUpdateDto} itAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateDomainContactItAdditionalData(id: string, companyId: string, itAdditionalDataDto: ItAdditionalDataDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateDomainContact201Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateDomainContactItAdditionalData(id, companyId, itAdditionalDataDto, options);
+        async updateDomainContactItAdditionalData(id: string, companyId: string, itAdditionalDataUpdateDto: ItAdditionalDataUpdateDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateDomainContact201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateDomainContactItAdditionalData(id, companyId, itAdditionalDataUpdateDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DomainContactsApi.updateDomainContactItAdditionalData']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -24628,16 +27795,16 @@ export const DomainContactsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Update additional data for a domain contact in the \'US\' category associated with a specific company. Specify the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. Include the updated additional data details in the request body using \'UsAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the US additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'UsAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'UsAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update US Additional Data
          * @param {string} id The ID of the domain contact to update.
          * @param {string} companyId A unique identifier for the company.
-         * @param {UsAdditionalDataDto} usAdditionalDataDto 
+         * @param {UsAdditionalDataUpdateDto} usAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateDomainContactUsAdditionalData(id: string, companyId: string, usAdditionalDataDto: UsAdditionalDataDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateDomainContact201Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateDomainContactUsAdditionalData(id, companyId, usAdditionalDataDto, options);
+        async updateDomainContactUsAdditionalData(id: string, companyId: string, usAdditionalDataUpdateDto: UsAdditionalDataUpdateDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateDomainContact201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateDomainContactUsAdditionalData(id, companyId, usAdditionalDataUpdateDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DomainContactsApi.updateDomainContactUsAdditionalData']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -24713,16 +27880,16 @@ export const DomainContactsApiFactory = function (configuration?: Configuration,
             return localVarFp.updateDomainContact(companyId, id, domainContactRequestDto, options).then((request) => request(axios, basePath));
         },
         /**
-         * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'AfnicAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the AFNIC additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'AfnicAdditionalDataUpdateDto\'): omitted fields keep their stored value and `null` clears an optional field. The merged result must be a complete, valid \'AfnicAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update Afnic Additional Data
          * @param {string} id The ID of the domain contact to update additional data for.
          * @param {string} companyId A unique identifier for the company.
-         * @param {AfnicAdditionalDataDto} afnicAdditionalDataDto 
+         * @param {AfnicAdditionalDataUpdateDto} afnicAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateDomainContactAfnicAdditionalData(id: string, companyId: string, afnicAdditionalDataDto: AfnicAdditionalDataDto, options?: any): AxiosPromise<CreateDomainContact201Response> {
-            return localVarFp.updateDomainContactAfnicAdditionalData(id, companyId, afnicAdditionalDataDto, options).then((request) => request(axios, basePath));
+        updateDomainContactAfnicAdditionalData(id: string, companyId: string, afnicAdditionalDataUpdateDto: AfnicAdditionalDataUpdateDto, options?: any): AxiosPromise<CreateDomainContact201Response> {
+            return localVarFp.updateDomainContactAfnicAdditionalData(id, companyId, afnicAdditionalDataUpdateDto, options).then((request) => request(axios, basePath));
         },
         /**
          * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'CatAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
@@ -24737,28 +27904,28 @@ export const DomainContactsApiFactory = function (configuration?: Configuration,
             return localVarFp.updateDomainContactCatAdditionalData(id, companyId, catAdditionalDataDto, options).then((request) => request(axios, basePath));
         },
         /**
-         * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'DeAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the DE additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'DeAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'DeAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update DE Additional Data
          * @param {string} id The ID of the domain contact to update additional data for.
          * @param {string} companyId A unique identifier for the company.
-         * @param {DeAdditionalDataDto} deAdditionalDataDto 
+         * @param {DeAdditionalDataUpdateDto} deAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateDomainContactDeAdditionalData(id: string, companyId: string, deAdditionalDataDto: DeAdditionalDataDto, options?: any): AxiosPromise<CreateDomainContact201Response> {
-            return localVarFp.updateDomainContactDeAdditionalData(id, companyId, deAdditionalDataDto, options).then((request) => request(axios, basePath));
+        updateDomainContactDeAdditionalData(id: string, companyId: string, deAdditionalDataUpdateDto: DeAdditionalDataUpdateDto, options?: any): AxiosPromise<CreateDomainContact201Response> {
+            return localVarFp.updateDomainContactDeAdditionalData(id, companyId, deAdditionalDataUpdateDto, options).then((request) => request(axios, basePath));
         },
         /**
-         * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'EsAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the ES additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'EsAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'EsAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update ES Additional Data
          * @param {string} id The ID of the domain contact to update additional data for.
          * @param {string} companyId A unique identifier for the company.
-         * @param {EsAdditionalDataDto} esAdditionalDataDto 
+         * @param {EsAdditionalDataUpdateDto} esAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateDomainContactEsAdditionalData(id: string, companyId: string, esAdditionalDataDto: EsAdditionalDataDto, options?: any): AxiosPromise<CreateDomainContact201Response> {
-            return localVarFp.updateDomainContactEsAdditionalData(id, companyId, esAdditionalDataDto, options).then((request) => request(axios, basePath));
+        updateDomainContactEsAdditionalData(id: string, companyId: string, esAdditionalDataUpdateDto: EsAdditionalDataUpdateDto, options?: any): AxiosPromise<CreateDomainContact201Response> {
+            return localVarFp.updateDomainContactEsAdditionalData(id, companyId, esAdditionalDataUpdateDto, options).then((request) => request(axios, basePath));
         },
         /**
          * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'EuBeAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
@@ -24773,16 +27940,16 @@ export const DomainContactsApiFactory = function (configuration?: Configuration,
             return localVarFp.updateDomainContactEuBeAdditionalData(id, companyId, euBeAdditionalDataDto, options).then((request) => request(axios, basePath));
         },
         /**
-         * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'ItAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the IT additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'ItAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'ItAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update IT Additional Data
          * @param {string} id The ID of the domain contact to update additional data for.
          * @param {string} companyId A unique identifier for the company.
-         * @param {ItAdditionalDataDto} itAdditionalDataDto 
+         * @param {ItAdditionalDataUpdateDto} itAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateDomainContactItAdditionalData(id: string, companyId: string, itAdditionalDataDto: ItAdditionalDataDto, options?: any): AxiosPromise<CreateDomainContact201Response> {
-            return localVarFp.updateDomainContactItAdditionalData(id, companyId, itAdditionalDataDto, options).then((request) => request(axios, basePath));
+        updateDomainContactItAdditionalData(id: string, companyId: string, itAdditionalDataUpdateDto: ItAdditionalDataUpdateDto, options?: any): AxiosPromise<CreateDomainContact201Response> {
+            return localVarFp.updateDomainContactItAdditionalData(id, companyId, itAdditionalDataUpdateDto, options).then((request) => request(axios, basePath));
         },
         /**
          * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'ItAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactResponseDto\') with a 200 status code upon success.
@@ -24833,16 +28000,16 @@ export const DomainContactsApiFactory = function (configuration?: Configuration,
             return localVarFp.updateDomainContactUkAdditionalData(id, companyId, ukAdditionalDataDto, options).then((request) => request(axios, basePath));
         },
         /**
-         * Update additional data for a domain contact in the \'US\' category associated with a specific company. Specify the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. Include the updated additional data details in the request body using \'UsAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+         * Partially updates the US additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'UsAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'UsAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
          * @summary Update US Additional Data
          * @param {string} id The ID of the domain contact to update.
          * @param {string} companyId A unique identifier for the company.
-         * @param {UsAdditionalDataDto} usAdditionalDataDto 
+         * @param {UsAdditionalDataUpdateDto} usAdditionalDataUpdateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateDomainContactUsAdditionalData(id: string, companyId: string, usAdditionalDataDto: UsAdditionalDataDto, options?: any): AxiosPromise<CreateDomainContact201Response> {
-            return localVarFp.updateDomainContactUsAdditionalData(id, companyId, usAdditionalDataDto, options).then((request) => request(axios, basePath));
+        updateDomainContactUsAdditionalData(id: string, companyId: string, usAdditionalDataUpdateDto: UsAdditionalDataUpdateDto, options?: any): AxiosPromise<CreateDomainContact201Response> {
+            return localVarFp.updateDomainContactUsAdditionalData(id, companyId, usAdditionalDataUpdateDto, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -24925,17 +28092,17 @@ export class DomainContactsApi extends BaseAPI {
     }
 
     /**
-     * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'AfnicAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+     * Partially updates the AFNIC additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'AfnicAdditionalDataUpdateDto\'): omitted fields keep their stored value and `null` clears an optional field. The merged result must be a complete, valid \'AfnicAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
      * @summary Update Afnic Additional Data
      * @param {string} id The ID of the domain contact to update additional data for.
      * @param {string} companyId A unique identifier for the company.
-     * @param {AfnicAdditionalDataDto} afnicAdditionalDataDto 
+     * @param {AfnicAdditionalDataUpdateDto} afnicAdditionalDataUpdateDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DomainContactsApi
      */
-    public updateDomainContactAfnicAdditionalData(id: string, companyId: string, afnicAdditionalDataDto: AfnicAdditionalDataDto, options?: RawAxiosRequestConfig) {
-        return DomainContactsApiFp(this.configuration).updateDomainContactAfnicAdditionalData(id, companyId, afnicAdditionalDataDto, options).then((request) => request(this.axios, this.basePath));
+    public updateDomainContactAfnicAdditionalData(id: string, companyId: string, afnicAdditionalDataUpdateDto: AfnicAdditionalDataUpdateDto, options?: RawAxiosRequestConfig) {
+        return DomainContactsApiFp(this.configuration).updateDomainContactAfnicAdditionalData(id, companyId, afnicAdditionalDataUpdateDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -24953,31 +28120,31 @@ export class DomainContactsApi extends BaseAPI {
     }
 
     /**
-     * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'DeAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+     * Partially updates the DE additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'DeAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'DeAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
      * @summary Update DE Additional Data
      * @param {string} id The ID of the domain contact to update additional data for.
      * @param {string} companyId A unique identifier for the company.
-     * @param {DeAdditionalDataDto} deAdditionalDataDto 
+     * @param {DeAdditionalDataUpdateDto} deAdditionalDataUpdateDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DomainContactsApi
      */
-    public updateDomainContactDeAdditionalData(id: string, companyId: string, deAdditionalDataDto: DeAdditionalDataDto, options?: RawAxiosRequestConfig) {
-        return DomainContactsApiFp(this.configuration).updateDomainContactDeAdditionalData(id, companyId, deAdditionalDataDto, options).then((request) => request(this.axios, this.basePath));
+    public updateDomainContactDeAdditionalData(id: string, companyId: string, deAdditionalDataUpdateDto: DeAdditionalDataUpdateDto, options?: RawAxiosRequestConfig) {
+        return DomainContactsApiFp(this.configuration).updateDomainContactDeAdditionalData(id, companyId, deAdditionalDataUpdateDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'EsAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+     * Partially updates the ES additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'EsAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'EsAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
      * @summary Update ES Additional Data
      * @param {string} id The ID of the domain contact to update additional data for.
      * @param {string} companyId A unique identifier for the company.
-     * @param {EsAdditionalDataDto} esAdditionalDataDto 
+     * @param {EsAdditionalDataUpdateDto} esAdditionalDataUpdateDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DomainContactsApi
      */
-    public updateDomainContactEsAdditionalData(id: string, companyId: string, esAdditionalDataDto: EsAdditionalDataDto, options?: RawAxiosRequestConfig) {
-        return DomainContactsApiFp(this.configuration).updateDomainContactEsAdditionalData(id, companyId, esAdditionalDataDto, options).then((request) => request(this.axios, this.basePath));
+    public updateDomainContactEsAdditionalData(id: string, companyId: string, esAdditionalDataUpdateDto: EsAdditionalDataUpdateDto, options?: RawAxiosRequestConfig) {
+        return DomainContactsApiFp(this.configuration).updateDomainContactEsAdditionalData(id, companyId, esAdditionalDataUpdateDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -24995,17 +28162,17 @@ export class DomainContactsApi extends BaseAPI {
     }
 
     /**
-     * Updates the additional data for an existing domain contact associated with a specific company. Provide the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. You should include the updated additional data in the request body using \'ItAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+     * Partially updates the IT additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'ItAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'ItAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
      * @summary Update IT Additional Data
      * @param {string} id The ID of the domain contact to update additional data for.
      * @param {string} companyId A unique identifier for the company.
-     * @param {ItAdditionalDataDto} itAdditionalDataDto 
+     * @param {ItAdditionalDataUpdateDto} itAdditionalDataUpdateDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DomainContactsApi
      */
-    public updateDomainContactItAdditionalData(id: string, companyId: string, itAdditionalDataDto: ItAdditionalDataDto, options?: RawAxiosRequestConfig) {
-        return DomainContactsApiFp(this.configuration).updateDomainContactItAdditionalData(id, companyId, itAdditionalDataDto, options).then((request) => request(this.axios, this.basePath));
+    public updateDomainContactItAdditionalData(id: string, companyId: string, itAdditionalDataUpdateDto: ItAdditionalDataUpdateDto, options?: RawAxiosRequestConfig) {
+        return DomainContactsApiFp(this.configuration).updateDomainContactItAdditionalData(id, companyId, itAdditionalDataUpdateDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -25065,17 +28232,17 @@ export class DomainContactsApi extends BaseAPI {
     }
 
     /**
-     * Update additional data for a domain contact in the \'US\' category associated with a specific company. Specify the \'id\' of the domain contact and the \'companyId\' it belongs to as path parameters. Include the updated additional data details in the request body using \'UsAdditionalDataDto\'. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
+     * Partially updates the US additional data of an existing domain contact of a company. Send only the fields to change in the request body (\'UsAdditionalDataUpdateDto\'): omitted fields keep their stored value. The merged result must be a complete, valid \'UsAdditionalDataDto\', otherwise the request fails with 400. This endpoint returns the updated domain contact data (\'DomainContactDto\') with a 200 status code upon success.
      * @summary Update US Additional Data
      * @param {string} id The ID of the domain contact to update.
      * @param {string} companyId A unique identifier for the company.
-     * @param {UsAdditionalDataDto} usAdditionalDataDto 
+     * @param {UsAdditionalDataUpdateDto} usAdditionalDataUpdateDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DomainContactsApi
      */
-    public updateDomainContactUsAdditionalData(id: string, companyId: string, usAdditionalDataDto: UsAdditionalDataDto, options?: RawAxiosRequestConfig) {
-        return DomainContactsApiFp(this.configuration).updateDomainContactUsAdditionalData(id, companyId, usAdditionalDataDto, options).then((request) => request(this.axios, this.basePath));
+    public updateDomainContactUsAdditionalData(id: string, companyId: string, usAdditionalDataUpdateDto: UsAdditionalDataUpdateDto, options?: RawAxiosRequestConfig) {
+        return DomainContactsApiFp(this.configuration).updateDomainContactUsAdditionalData(id, companyId, usAdditionalDataUpdateDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -25546,46 +28713,6 @@ export class GroupRolesApi extends BaseAPI {
 export const IntegrationsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Accepts the results of a URL validation job.
-         * @summary Accept URLs Validation Results
-         * @param {ValidationResultsRequestDto} validationResultsRequestDto 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        acceptUrlsValidationResults: async (validationResultsRequestDto: ValidationResultsRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'validationResultsRequestDto' is not null or undefined
-            assertParamExists('acceptUrlsValidationResults', 'validationResultsRequestDto', validationResultsRequestDto)
-            const localVarPath = `/integrations/validation-results`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication jwt required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(validationResultsRequestDto, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Activates a specific integration.
          * @summary Activate Integration
          * @param {string} companyId A unique identifier for the company.
@@ -25909,6 +29036,51 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
+         * Generates a deterministic markdown brief that makes an AI coding assistant implement the external server of the integration: its registered info, the HTTP contract, authentication, the contract DTOs with their JSON Schemas, the Integration Server Standard (its general part and the annex of the integration\'s kind or channel) and the technical questions and the implementation question to ask before coding. The integration must have been created by the requested company; any other integration answers 404. Types without an implementation contract (application, dns, payment) answer 400. The prompt never contains the integration secret.
+         * @summary Get Integration Implementation Prompt
+         * @param {string} companyId A unique identifier for the company.
+         * @param {string} id A unique identifier for the integration.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIntegrationImplementationPrompt: async (companyId: string, id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'companyId' is not null or undefined
+            assertParamExists('getIntegrationImplementationPrompt', 'companyId', companyId)
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getIntegrationImplementationPrompt', 'id', id)
+            const localVarPath = `/integrations/{id}/implementation-prompt`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication jwt required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (companyId !== undefined) {
+                localVarQueryParameter['companyId'] = companyId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Retrieves public information for a specific integration by its ID.
          * @summary Get Integration Public Info
          * @param {string} id A unique identifier for the integration.
@@ -26042,7 +29214,7 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Refreshes the secret for a specific integration, invalidating the old one.
+         * Refreshes the secret for a specific integration, invalidating the old one. Requires the FULL_ACCESS role, ownership of the company or a super admin: the secret lets its holder act as the integration with every role granted to it, so the INTEGRATIONS_WRITE role alone answers 403 Forbidden.
          * @summary Refresh Secret
          * @param {string} companyId A unique identifier for the company.
          * @param {string} id A unique identifier for the integration.
@@ -26132,7 +29304,7 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Updates an existing integration.
+         * Updates an existing integration. Only a change of the url resets the validation status to not_validated; other fields keep it. Changing the url requires the FULL_ACCESS role, ownership of the company or a super admin, since a changed url decides which server acts as the integration; with the INTEGRATIONS_WRITE role alone it answers 403 Forbidden, while the other fields, or the current url sent unchanged, stay editable with INTEGRATIONS_WRITE. Changing the url of a validated integration that a company other than its creator has installed answers 409 Conflict.
          * @summary Update Integration
          * @param {string} companyId A unique identifier for the company.
          * @param {string} id A unique identifier for the integration.
@@ -26183,18 +29355,21 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Updates the information of a specific integration by fetching the latest from the integration\'s info endpoint.
+         * Replaces the integration info submitted from the form; the integration must be validated again. The info must match the integration type: NotificationInfoDto for notification, ProductInfoDto for product and domain, InvoiceInfoDto for invoice. Changing the info of a validated integration that a company other than its creator has installed answers 409 Conflict.
          * @summary Update Integration Info
          * @param {string} companyId A unique identifier for the company.
          * @param {string} id A unique identifier for the integration.
+         * @param {UpdateIntegrationInfoRequestDto} updateIntegrationInfoRequestDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateIntegrationInfo: async (companyId: string, id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateIntegrationInfo: async (companyId: string, id: string, updateIntegrationInfoRequestDto: UpdateIntegrationInfoRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'companyId' is not null or undefined
             assertParamExists('updateIntegrationInfo', 'companyId', companyId)
             // verify required parameter 'id' is not null or undefined
             assertParamExists('updateIntegrationInfo', 'id', id)
+            // verify required parameter 'updateIntegrationInfoRequestDto' is not null or undefined
+            assertParamExists('updateIntegrationInfo', 'updateIntegrationInfoRequestDto', updateIntegrationInfoRequestDto)
             const localVarPath = `/integrations/{id}/update-info`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -26218,9 +29393,12 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
 
 
     
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(updateIntegrationInfoRequestDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -26228,7 +29406,7 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Starts the validation process for a specific integration.
+         * Starts the validation process for a specific integration. An integration that is already validated answers 409 Conflict and keeps its validated status. Requires the FULL_ACCESS role, ownership of the company or a super admin: validation is what makes a changed url live, so the INTEGRATIONS_WRITE role alone answers 403 Forbidden.
          * @summary Validate Integration
          * @param {string} companyId A unique identifier for the company.
          * @param {string} id A unique identifier for the integration.
@@ -26381,19 +29559,6 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = IntegrationsApiAxiosParamCreator(configuration)
     return {
         /**
-         * Accepts the results of a URL validation job.
-         * @summary Accept URLs Validation Results
-         * @param {ValidationResultsRequestDto} validationResultsRequestDto 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async acceptUrlsValidationResults(validationResultsRequestDto: ValidationResultsRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.acceptUrlsValidationResults(validationResultsRequestDto, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.acceptUrlsValidationResults']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Activates a specific integration.
          * @summary Activate Integration
          * @param {string} companyId A unique identifier for the company.
@@ -26493,13 +29658,27 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Generates a deterministic markdown brief that makes an AI coding assistant implement the external server of the integration: its registered info, the HTTP contract, authentication, the contract DTOs with their JSON Schemas, the Integration Server Standard (its general part and the annex of the integration\'s kind or channel) and the technical questions and the implementation question to ask before coding. The integration must have been created by the requested company; any other integration answers 404. Types without an implementation contract (application, dns, payment) answer 400. The prompt never contains the integration secret.
+         * @summary Get Integration Implementation Prompt
+         * @param {string} companyId A unique identifier for the company.
+         * @param {string} id A unique identifier for the integration.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIntegrationImplementationPrompt(companyId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetIntegrationImplementationPrompt200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIntegrationImplementationPrompt(companyId, id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.getIntegrationImplementationPrompt']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Retrieves public information for a specific integration by its ID.
          * @summary Get Integration Public Info
          * @param {string} id A unique identifier for the integration.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getIntegrationPublicInfo(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async getIntegrationPublicInfo(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetIntegrationPublicInfo200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getIntegrationPublicInfo(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.getIntegrationPublicInfo']?.[localVarOperationServerIndex]?.url;
@@ -26536,7 +29715,7 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Refreshes the secret for a specific integration, invalidating the old one.
+         * Refreshes the secret for a specific integration, invalidating the old one. Requires the FULL_ACCESS role, ownership of the company or a super admin: the secret lets its holder act as the integration with every role granted to it, so the INTEGRATIONS_WRITE role alone answers 403 Forbidden.
          * @summary Refresh Secret
          * @param {string} companyId A unique identifier for the company.
          * @param {string} id A unique identifier for the integration.
@@ -26564,7 +29743,7 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Updates an existing integration.
+         * Updates an existing integration. Only a change of the url resets the validation status to not_validated; other fields keep it. Changing the url requires the FULL_ACCESS role, ownership of the company or a super admin, since a changed url decides which server acts as the integration; with the INTEGRATIONS_WRITE role alone it answers 403 Forbidden, while the other fields, or the current url sent unchanged, stay editable with INTEGRATIONS_WRITE. Changing the url of a validated integration that a company other than its creator has installed answers 409 Conflict.
          * @summary Update Integration
          * @param {string} companyId A unique identifier for the company.
          * @param {string} id A unique identifier for the integration.
@@ -26579,21 +29758,22 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Updates the information of a specific integration by fetching the latest from the integration\'s info endpoint.
+         * Replaces the integration info submitted from the form; the integration must be validated again. The info must match the integration type: NotificationInfoDto for notification, ProductInfoDto for product and domain, InvoiceInfoDto for invoice. Changing the info of a validated integration that a company other than its creator has installed answers 409 Conflict.
          * @summary Update Integration Info
          * @param {string} companyId A unique identifier for the company.
          * @param {string} id A unique identifier for the integration.
+         * @param {UpdateIntegrationInfoRequestDto} updateIntegrationInfoRequestDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateIntegrationInfo(companyId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeleteCurrency200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateIntegrationInfo(companyId, id, options);
+        async updateIntegrationInfo(companyId: string, id: string, updateIntegrationInfoRequestDto: UpdateIntegrationInfoRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeleteCurrency200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateIntegrationInfo(companyId, id, updateIntegrationInfoRequestDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.updateIntegrationInfo']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Starts the validation process for a specific integration.
+         * Starts the validation process for a specific integration. An integration that is already validated answers 409 Conflict and keeps its validated status. Requires the FULL_ACCESS role, ownership of the company or a super admin: validation is what makes a changed url live, so the INTEGRATIONS_WRITE role alone answers 403 Forbidden.
          * @summary Validate Integration
          * @param {string} companyId A unique identifier for the company.
          * @param {string} id A unique identifier for the integration.
@@ -26646,16 +29826,6 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
 export const IntegrationsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = IntegrationsApiFp(configuration)
     return {
-        /**
-         * Accepts the results of a URL validation job.
-         * @summary Accept URLs Validation Results
-         * @param {ValidationResultsRequestDto} validationResultsRequestDto 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        acceptUrlsValidationResults(validationResultsRequestDto: ValidationResultsRequestDto, options?: any): AxiosPromise<void> {
-            return localVarFp.acceptUrlsValidationResults(validationResultsRequestDto, options).then((request) => request(axios, basePath));
-        },
         /**
          * Activates a specific integration.
          * @summary Activate Integration
@@ -26735,13 +29905,24 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
             return localVarFp.getIntegration(companyId, id, options).then((request) => request(axios, basePath));
         },
         /**
+         * Generates a deterministic markdown brief that makes an AI coding assistant implement the external server of the integration: its registered info, the HTTP contract, authentication, the contract DTOs with their JSON Schemas, the Integration Server Standard (its general part and the annex of the integration\'s kind or channel) and the technical questions and the implementation question to ask before coding. The integration must have been created by the requested company; any other integration answers 404. Types without an implementation contract (application, dns, payment) answer 400. The prompt never contains the integration secret.
+         * @summary Get Integration Implementation Prompt
+         * @param {string} companyId A unique identifier for the company.
+         * @param {string} id A unique identifier for the integration.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIntegrationImplementationPrompt(companyId: string, id: string, options?: any): AxiosPromise<GetIntegrationImplementationPrompt200Response> {
+            return localVarFp.getIntegrationImplementationPrompt(companyId, id, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Retrieves public information for a specific integration by its ID.
          * @summary Get Integration Public Info
          * @param {string} id A unique identifier for the integration.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getIntegrationPublicInfo(id: string, options?: any): AxiosPromise<void> {
+        getIntegrationPublicInfo(id: string, options?: any): AxiosPromise<GetIntegrationPublicInfo200Response> {
             return localVarFp.getIntegrationPublicInfo(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -26769,7 +29950,7 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
             return localVarFp.publishIntegration(id, companyId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Refreshes the secret for a specific integration, invalidating the old one.
+         * Refreshes the secret for a specific integration, invalidating the old one. Requires the FULL_ACCESS role, ownership of the company or a super admin: the secret lets its holder act as the integration with every role granted to it, so the INTEGRATIONS_WRITE role alone answers 403 Forbidden.
          * @summary Refresh Secret
          * @param {string} companyId A unique identifier for the company.
          * @param {string} id A unique identifier for the integration.
@@ -26791,7 +29972,7 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
             return localVarFp.unpublishIntegration(id, companyId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Updates an existing integration.
+         * Updates an existing integration. Only a change of the url resets the validation status to not_validated; other fields keep it. Changing the url requires the FULL_ACCESS role, ownership of the company or a super admin, since a changed url decides which server acts as the integration; with the INTEGRATIONS_WRITE role alone it answers 403 Forbidden, while the other fields, or the current url sent unchanged, stay editable with INTEGRATIONS_WRITE. Changing the url of a validated integration that a company other than its creator has installed answers 409 Conflict.
          * @summary Update Integration
          * @param {string} companyId A unique identifier for the company.
          * @param {string} id A unique identifier for the integration.
@@ -26803,18 +29984,19 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
             return localVarFp.updateIntegration(companyId, id, integrationUpdateRequestDto, options).then((request) => request(axios, basePath));
         },
         /**
-         * Updates the information of a specific integration by fetching the latest from the integration\'s info endpoint.
+         * Replaces the integration info submitted from the form; the integration must be validated again. The info must match the integration type: NotificationInfoDto for notification, ProductInfoDto for product and domain, InvoiceInfoDto for invoice. Changing the info of a validated integration that a company other than its creator has installed answers 409 Conflict.
          * @summary Update Integration Info
          * @param {string} companyId A unique identifier for the company.
          * @param {string} id A unique identifier for the integration.
+         * @param {UpdateIntegrationInfoRequestDto} updateIntegrationInfoRequestDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateIntegrationInfo(companyId: string, id: string, options?: any): AxiosPromise<DeleteCurrency200Response> {
-            return localVarFp.updateIntegrationInfo(companyId, id, options).then((request) => request(axios, basePath));
+        updateIntegrationInfo(companyId: string, id: string, updateIntegrationInfoRequestDto: UpdateIntegrationInfoRequestDto, options?: any): AxiosPromise<DeleteCurrency200Response> {
+            return localVarFp.updateIntegrationInfo(companyId, id, updateIntegrationInfoRequestDto, options).then((request) => request(axios, basePath));
         },
         /**
-         * Starts the validation process for a specific integration.
+         * Starts the validation process for a specific integration. An integration that is already validated answers 409 Conflict and keeps its validated status. Requires the FULL_ACCESS role, ownership of the company or a super admin: validation is what makes a changed url live, so the INTEGRATIONS_WRITE role alone answers 403 Forbidden.
          * @summary Validate Integration
          * @param {string} companyId A unique identifier for the company.
          * @param {string} id A unique identifier for the integration.
@@ -26858,18 +30040,6 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
  * @extends {BaseAPI}
  */
 export class IntegrationsApi extends BaseAPI {
-    /**
-     * Accepts the results of a URL validation job.
-     * @summary Accept URLs Validation Results
-     * @param {ValidationResultsRequestDto} validationResultsRequestDto 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof IntegrationsApi
-     */
-    public acceptUrlsValidationResults(validationResultsRequestDto: ValidationResultsRequestDto, options?: RawAxiosRequestConfig) {
-        return IntegrationsApiFp(this.configuration).acceptUrlsValidationResults(validationResultsRequestDto, options).then((request) => request(this.axios, this.basePath));
-    }
-
     /**
      * Activates a specific integration.
      * @summary Activate Integration
@@ -26963,6 +30133,19 @@ export class IntegrationsApi extends BaseAPI {
     }
 
     /**
+     * Generates a deterministic markdown brief that makes an AI coding assistant implement the external server of the integration: its registered info, the HTTP contract, authentication, the contract DTOs with their JSON Schemas, the Integration Server Standard (its general part and the annex of the integration\'s kind or channel) and the technical questions and the implementation question to ask before coding. The integration must have been created by the requested company; any other integration answers 404. Types without an implementation contract (application, dns, payment) answer 400. The prompt never contains the integration secret.
+     * @summary Get Integration Implementation Prompt
+     * @param {string} companyId A unique identifier for the company.
+     * @param {string} id A unique identifier for the integration.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApi
+     */
+    public getIntegrationImplementationPrompt(companyId: string, id: string, options?: RawAxiosRequestConfig) {
+        return IntegrationsApiFp(this.configuration).getIntegrationImplementationPrompt(companyId, id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Retrieves public information for a specific integration by its ID.
      * @summary Get Integration Public Info
      * @param {string} id A unique identifier for the integration.
@@ -27003,7 +30186,7 @@ export class IntegrationsApi extends BaseAPI {
     }
 
     /**
-     * Refreshes the secret for a specific integration, invalidating the old one.
+     * Refreshes the secret for a specific integration, invalidating the old one. Requires the FULL_ACCESS role, ownership of the company or a super admin: the secret lets its holder act as the integration with every role granted to it, so the INTEGRATIONS_WRITE role alone answers 403 Forbidden.
      * @summary Refresh Secret
      * @param {string} companyId A unique identifier for the company.
      * @param {string} id A unique identifier for the integration.
@@ -27029,7 +30212,7 @@ export class IntegrationsApi extends BaseAPI {
     }
 
     /**
-     * Updates an existing integration.
+     * Updates an existing integration. Only a change of the url resets the validation status to not_validated; other fields keep it. Changing the url requires the FULL_ACCESS role, ownership of the company or a super admin, since a changed url decides which server acts as the integration; with the INTEGRATIONS_WRITE role alone it answers 403 Forbidden, while the other fields, or the current url sent unchanged, stay editable with INTEGRATIONS_WRITE. Changing the url of a validated integration that a company other than its creator has installed answers 409 Conflict.
      * @summary Update Integration
      * @param {string} companyId A unique identifier for the company.
      * @param {string} id A unique identifier for the integration.
@@ -27043,20 +30226,21 @@ export class IntegrationsApi extends BaseAPI {
     }
 
     /**
-     * Updates the information of a specific integration by fetching the latest from the integration\'s info endpoint.
+     * Replaces the integration info submitted from the form; the integration must be validated again. The info must match the integration type: NotificationInfoDto for notification, ProductInfoDto for product and domain, InvoiceInfoDto for invoice. Changing the info of a validated integration that a company other than its creator has installed answers 409 Conflict.
      * @summary Update Integration Info
      * @param {string} companyId A unique identifier for the company.
      * @param {string} id A unique identifier for the integration.
+     * @param {UpdateIntegrationInfoRequestDto} updateIntegrationInfoRequestDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof IntegrationsApi
      */
-    public updateIntegrationInfo(companyId: string, id: string, options?: RawAxiosRequestConfig) {
-        return IntegrationsApiFp(this.configuration).updateIntegrationInfo(companyId, id, options).then((request) => request(this.axios, this.basePath));
+    public updateIntegrationInfo(companyId: string, id: string, updateIntegrationInfoRequestDto: UpdateIntegrationInfoRequestDto, options?: RawAxiosRequestConfig) {
+        return IntegrationsApiFp(this.configuration).updateIntegrationInfo(companyId, id, updateIntegrationInfoRequestDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Starts the validation process for a specific integration.
+     * Starts the validation process for a specific integration. An integration that is already validated answers 409 Conflict and keeps its validated status. Requires the FULL_ACCESS role, ownership of the company or a super admin: validation is what makes a changed url live, so the INTEGRATIONS_WRITE role alone answers 403 Forbidden.
      * @summary Validate Integration
      * @param {string} companyId A unique identifier for the company.
      * @param {string} id A unique identifier for the integration.
@@ -29983,50 +33167,6 @@ export const ItemsApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * 
-         * @param {string} id 
-         * @param {string} companyId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        itemControllerItemOwnershipCertificate: async (id: string, companyId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'id' is not null or undefined
-            assertParamExists('itemControllerItemOwnershipCertificate', 'id', id)
-            // verify required parameter 'companyId' is not null or undefined
-            assertParamExists('itemControllerItemOwnershipCertificate', 'companyId', companyId)
-            const localVarPath = `/items/{id}/ownershipCertificate`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication jwt required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (companyId !== undefined) {
-                localVarQueryParameter['companyId'] = companyId;
-            }
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Delete an item. The item must be in idle, suspended, soft_deleted, error, canceled, or refunded status and cannot be a bundled child item. Returns no content.
          * @summary Item Delete
          * @param {string} id A unique identifier for the item. Use this parameter to specify which item to delete.
@@ -30117,7 +33257,7 @@ export const ItemsApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Postpone an item\'s end date. The item must be within 10 days of its end date and cannot be a bundled child item. Returns a boolean indicating success.
+         * Postpone an item\'s end date together with its bundled items. The item must be within 10 days after its end date and cannot be a bundled child item. The item and its bundled items must be active, suspended or expired; canceled or deleted bundled items are skipped. Returns 409 when the item or a bundled item changed after these checks and is no longer postponable, e.g. a concurrent postpone already went through. Returns a boolean indicating success.
          * @summary Item Postpone
          * @param {string} id A unique identifier for the item. Use this parameter to specify which item to postpone.
          * @param {string} companyId A unique identifier for the company.
@@ -30859,19 +33999,6 @@ export const ItemsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
-         * @param {string} id 
-         * @param {string} companyId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async itemControllerItemOwnershipCertificate(id: string, companyId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.itemControllerItemOwnershipCertificate(id, companyId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ItemsApi.itemControllerItemOwnershipCertificate']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Delete an item. The item must be in idle, suspended, soft_deleted, error, canceled, or refunded status and cannot be a bundled child item. Returns no content.
          * @summary Item Delete
          * @param {string} id A unique identifier for the item. Use this parameter to specify which item to delete.
@@ -30900,7 +34027,7 @@ export const ItemsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Postpone an item\'s end date. The item must be within 10 days of its end date and cannot be a bundled child item. Returns a boolean indicating success.
+         * Postpone an item\'s end date together with its bundled items. The item must be within 10 days after its end date and cannot be a bundled child item. The item and its bundled items must be active, suspended or expired; canceled or deleted bundled items are skipped. Returns 409 when the item or a bundled item changed after these checks and is no longer postponable, e.g. a concurrent postpone already went through. Returns a boolean indicating success.
          * @summary Item Postpone
          * @param {string} id A unique identifier for the item. Use this parameter to specify which item to postpone.
          * @param {string} companyId A unique identifier for the company.
@@ -31239,16 +34366,6 @@ export const ItemsApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.itemCancel(id, companyId, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
-         * @param {string} id 
-         * @param {string} companyId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        itemControllerItemOwnershipCertificate(id: string, companyId: string, options?: any): AxiosPromise<void> {
-            return localVarFp.itemControllerItemOwnershipCertificate(id, companyId, options).then((request) => request(axios, basePath));
-        },
-        /**
          * Delete an item. The item must be in idle, suspended, soft_deleted, error, canceled, or refunded status and cannot be a bundled child item. Returns no content.
          * @summary Item Delete
          * @param {string} id A unique identifier for the item. Use this parameter to specify which item to delete.
@@ -31271,7 +34388,7 @@ export const ItemsApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.itemDetachFromBundle(id, companyId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Postpone an item\'s end date. The item must be within 10 days of its end date and cannot be a bundled child item. Returns a boolean indicating success.
+         * Postpone an item\'s end date together with its bundled items. The item must be within 10 days after its end date and cannot be a bundled child item. The item and its bundled items must be active, suspended or expired; canceled or deleted bundled items are skipped. Returns 409 when the item or a bundled item changed after these checks and is no longer postponable, e.g. a concurrent postpone already went through. Returns a boolean indicating success.
          * @summary Item Postpone
          * @param {string} id A unique identifier for the item. Use this parameter to specify which item to postpone.
          * @param {string} companyId A unique identifier for the company.
@@ -31605,18 +34722,6 @@ export class ItemsApi extends BaseAPI {
     }
 
     /**
-     * 
-     * @param {string} id 
-     * @param {string} companyId 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ItemsApi
-     */
-    public itemControllerItemOwnershipCertificate(id: string, companyId: string, options?: RawAxiosRequestConfig) {
-        return ItemsApiFp(this.configuration).itemControllerItemOwnershipCertificate(id, companyId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * Delete an item. The item must be in idle, suspended, soft_deleted, error, canceled, or refunded status and cannot be a bundled child item. Returns no content.
      * @summary Item Delete
      * @param {string} id A unique identifier for the item. Use this parameter to specify which item to delete.
@@ -31643,7 +34748,7 @@ export class ItemsApi extends BaseAPI {
     }
 
     /**
-     * Postpone an item\'s end date. The item must be within 10 days of its end date and cannot be a bundled child item. Returns a boolean indicating success.
+     * Postpone an item\'s end date together with its bundled items. The item must be within 10 days after its end date and cannot be a bundled child item. The item and its bundled items must be active, suspended or expired; canceled or deleted bundled items are skipped. Returns 409 when the item or a bundled item changed after these checks and is no longer postponable, e.g. a concurrent postpone already went through. Returns a boolean indicating success.
      * @summary Item Postpone
      * @param {string} id A unique identifier for the item. Use this parameter to specify which item to postpone.
      * @param {string} companyId A unique identifier for the company.
@@ -32237,7 +35342,7 @@ export class OrderCouponsApi extends BaseAPI {
 export const OrdersApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Activates an order if it is in IDLE status. This triggers the order activation flow. Answers 409 when the order left IDLE between the check and the transition.
+         * Activates an order if it is in IDLE status. This triggers the order activation flow. Answers 409 when the order left IDLE between the check and the transition, and 400 when the invoice contact the order references no longer exists.
          * @summary Activate an order
          * @param {string} id Order ID
          * @param {string} companyId A unique identifier for the company.
@@ -32433,7 +35538,7 @@ export const OrdersApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Cancels an order if it is in IDLE status. Orders with trial items cannot be canceled. Answers 409 when the order left IDLE between the check and the transition, and while an invoice of the order is still being issued, since a document already dispatched to the provider cannot be recalled.
+         * Cancels an order if it is in IDLE status. Orders with trial items cannot be canceled. Answers 409 when the order left IDLE between the check and the transition, and while an invoice of the order is still being issued, since a document already dispatched to the provider cannot be recalled. Answers 400 when the invoice contact the order references no longer exists.
          * @summary Cancel an order
          * @param {string} id Order ID
          * @param {string} companyId A unique identifier for the company.
@@ -33058,7 +36163,7 @@ export const OrdersApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = OrdersApiAxiosParamCreator(configuration)
     return {
         /**
-         * Activates an order if it is in IDLE status. This triggers the order activation flow. Answers 409 when the order left IDLE between the check and the transition.
+         * Activates an order if it is in IDLE status. This triggers the order activation flow. Answers 409 when the order left IDLE between the check and the transition, and 400 when the invoice contact the order references no longer exists.
          * @summary Activate an order
          * @param {string} id Order ID
          * @param {string} companyId A unique identifier for the company.
@@ -33117,7 +36222,7 @@ export const OrdersApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Cancels an order if it is in IDLE status. Orders with trial items cannot be canceled. Answers 409 when the order left IDLE between the check and the transition, and while an invoice of the order is still being issued, since a document already dispatched to the provider cannot be recalled.
+         * Cancels an order if it is in IDLE status. Orders with trial items cannot be canceled. Answers 409 when the order left IDLE between the check and the transition, and while an invoice of the order is still being issued, since a document already dispatched to the provider cannot be recalled. Answers 400 when the invoice contact the order references no longer exists.
          * @summary Cancel an order
          * @param {string} id Order ID
          * @param {string} companyId A unique identifier for the company.
@@ -33315,7 +36420,7 @@ export const OrdersApiFactory = function (configuration?: Configuration, basePat
     const localVarFp = OrdersApiFp(configuration)
     return {
         /**
-         * Activates an order if it is in IDLE status. This triggers the order activation flow. Answers 409 when the order left IDLE between the check and the transition.
+         * Activates an order if it is in IDLE status. This triggers the order activation flow. Answers 409 when the order left IDLE between the check and the transition, and 400 when the invoice contact the order references no longer exists.
          * @summary Activate an order
          * @param {string} id Order ID
          * @param {string} companyId A unique identifier for the company.
@@ -33362,7 +36467,7 @@ export const OrdersApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.attachOrderTag(id, companyId, tagAttachRequestDto, options).then((request) => request(axios, basePath));
         },
         /**
-         * Cancels an order if it is in IDLE status. Orders with trial items cannot be canceled. Answers 409 when the order left IDLE between the check and the transition, and while an invoice of the order is still being issued, since a document already dispatched to the provider cannot be recalled.
+         * Cancels an order if it is in IDLE status. Orders with trial items cannot be canceled. Answers 409 when the order left IDLE between the check and the transition, and while an invoice of the order is still being issued, since a document already dispatched to the provider cannot be recalled. Answers 400 when the invoice contact the order references no longer exists.
          * @summary Cancel an order
          * @param {string} id Order ID
          * @param {string} companyId A unique identifier for the company.
@@ -33521,7 +36626,7 @@ export const OrdersApiFactory = function (configuration?: Configuration, basePat
  */
 export class OrdersApi extends BaseAPI {
     /**
-     * Activates an order if it is in IDLE status. This triggers the order activation flow. Answers 409 when the order left IDLE between the check and the transition.
+     * Activates an order if it is in IDLE status. This triggers the order activation flow. Answers 409 when the order left IDLE between the check and the transition, and 400 when the invoice contact the order references no longer exists.
      * @summary Activate an order
      * @param {string} id Order ID
      * @param {string} companyId A unique identifier for the company.
@@ -33576,7 +36681,7 @@ export class OrdersApi extends BaseAPI {
     }
 
     /**
-     * Cancels an order if it is in IDLE status. Orders with trial items cannot be canceled. Answers 409 when the order left IDLE between the check and the transition, and while an invoice of the order is still being issued, since a document already dispatched to the provider cannot be recalled.
+     * Cancels an order if it is in IDLE status. Orders with trial items cannot be canceled. Answers 409 when the order left IDLE between the check and the transition, and while an invoice of the order is still being issued, since a document already dispatched to the provider cannot be recalled. Answers 400 when the invoice contact the order references no longer exists.
      * @summary Cancel an order
      * @param {string} id Order ID
      * @param {string} companyId A unique identifier for the company.
@@ -36769,6 +39874,40 @@ export const SystemApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
+         * Returns every payment method the platform supports. `featured` methods come first and are shown prominently; `prechecked` methods start out selected. Readable by any authenticated user.
+         * @summary Get list of payment methods
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPaymentMethods: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/system/payment-methods`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication jwt required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Updates notification and/or invoice defaults in one request (partial updates allowed). Super admin only: the settings are platform-global.
          * @summary Update all default integrations
          * @param {UpdateDefaultIntegrationsDto} updateDefaultIntegrationsDto 
@@ -36960,6 +40099,18 @@ export const SystemApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns every payment method the platform supports. `featured` methods come first and are shown prominently; `prechecked` methods start out selected. Readable by any authenticated user.
+         * @summary Get list of payment methods
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPaymentMethods(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<PaymentMethodDto>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPaymentMethods(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SystemApi.getPaymentMethods']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Updates notification and/or invoice defaults in one request (partial updates allowed). Super admin only: the settings are platform-global.
          * @summary Update all default integrations
          * @param {UpdateDefaultIntegrationsDto} updateDefaultIntegrationsDto 
@@ -37055,6 +40206,15 @@ export const SystemApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.getLanguages(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns every payment method the platform supports. `featured` methods come first and are shown prominently; `prechecked` methods start out selected. Readable by any authenticated user.
+         * @summary Get list of payment methods
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPaymentMethods(options?: any): AxiosPromise<Array<PaymentMethodDto>> {
+            return localVarFp.getPaymentMethods(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Updates notification and/or invoice defaults in one request (partial updates allowed). Super admin only: the settings are platform-global.
          * @summary Update all default integrations
          * @param {UpdateDefaultIntegrationsDto} updateDefaultIntegrationsDto 
@@ -37148,6 +40308,17 @@ export class SystemApi extends BaseAPI {
      */
     public getLanguages(options?: RawAxiosRequestConfig) {
         return SystemApiFp(this.configuration).getLanguages(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns every payment method the platform supports. `featured` methods come first and are shown prominently; `prechecked` methods start out selected. Readable by any authenticated user.
+     * @summary Get list of payment methods
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SystemApi
+     */
+    public getPaymentMethods(options?: RawAxiosRequestConfig) {
+        return SystemApiFp(this.configuration).getPaymentMethods(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
