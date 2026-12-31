@@ -13,9 +13,9 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: volta-cli/action@v4 # node/npm from the "volta" field in package.json
+      - uses: volta-cli/action@v5 # node/npm from the "volta" field in package.json
 
       - name: Check if version is already published
         id: check
