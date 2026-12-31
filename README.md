@@ -475,3 +475,63 @@ await api.client.users.addClientAdditionalNotificationEmail("extra@example.com")
 Each of these methods returns a Promise that resolves with the requested data or rejects with an error if the request fails.
 
 For more detailed information about the parameters and return types of these methods, please refer to the TypeScript definitions in the source code.
+
+## Releasing a new version
+
+All changes, including regenerating the client and bumping the version, happen on `develop`. `master` only ever receives a fast-forward from `develop`; never commit to it directly.
+
+1. **Start from an up-to-date `develop`:**
+
+   ```bash
+   git checkout develop && git pull --ff-only
+   ```
+
+2. **Regenerate the client** from the API schema:
+
+   ```bash
+   npm run openapi:generate:dev          # from http://localhost:3000
+   # or
+   npm run openapi:generate:production   # from https://api.hoster.ai
+   ```
+
+3. **Sync `client.ts`**: if `openapi/api.ts` has new or removed `*Api` classes, update the namespaces (see `.devin/rules/sync-client-with-swagger.md`).
+
+4. **Check that it builds:**
+
+   ```bash
+   npm run build
+   ```
+
+5. **Commit, bump the version and push.** Use a version that is not on npm yet (`npm view @hosterai/js-client versions`), and at least a minor bump when endpoints or methods are removed.
+
+   ```bash
+   git add -A && git commit -m "feat: regenerate client"
+   npm version <version> --no-git-tag-version
+   git commit -am "v<version>"
+   git push origin develop
+   ```
+
+6. **Deploy the API to production first** if the new client depends on endpoints that are not live yet. The next step makes the version `latest` on npm.
+
+7. **Release:**
+
+   ```bash
+   git checkout master && git pull --ff-only
+   git merge --ff-only develop && git push origin master
+   git checkout develop
+   ```
+
+   Pushing a `package.json` change to `master` runs the [Publish to npm](.github/workflows/publish.yml) workflow. Do not run `npm publish` manually.
+
+8. **Verify** (npm may take a few minutes to list the new version):
+
+   ```bash
+   gh run list --limit 1
+   npm view @hosterai/js-client dist-tags
+   ```
+
+### Troubleshooting
+
+- **`git merge --ff-only` fails**: `master` has commits that `develop` does not. Run `git checkout develop && git merge master`, resolve any conflicts, push, and repeat step 7. If `openapi/api.ts` conflicts, regenerate it instead of merging it by hand.
+- **The workflow is green but nothing was published**: that version already exists on npm. Bump it and release again.
+- **`ENEEDAUTH` during publish**: the npm trusted publisher is missing, expired or does not match. Check it with `npm trust list @hosterai/js-client`; it must point to `hoster-ai/js-client` and `publish.yml`, with publish allowed.
